@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Booking Details | Smart Studio</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f5f6f8;
+            color: #222;
+        }
+
+        /* =========================
+           SIDEBAR
+        ========================= */
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 250px;
+            height: 100vh;
+            background: #111820;
+            color: white;
+            padding: 25px 18px;
+        }
+
+        .brand {
+            padding: 5px 12px 30px;
+            border-bottom: 1px solid #29313a;
+        }
+
+        .brand h2 {
+            color: #d6a84f;
+            font-size: 20px;
+            letter-spacing: 1px;
+        }
+
+        .brand p {
+            color: #9da5ad;
+            font-size: 11px;
+            margin-top: 5px;
+            letter-spacing: 1px;
+        }
+
+        .menu {
+            margin-top: 25px;
+        }
+
+        .menu-title {
+            color: #737d87;
+            font-size: 11px;
+            text-transform: uppercase;
+            margin: 18px 12px 10px;
+        }
+
+        .menu a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #cbd0d5;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        .menu a:hover {
+            background: #1d2731;
+            color: white;
+        }
+
+        .menu a.active {
+            background: #d6a84f;
+            color: #111820;
+            font-weight: bold;
+        }
+
+        .menu-icon {
+            width: 20px;
+            text-align: center;
+        }
+
+        .sidebar-bottom {
+            position: absolute;
+            bottom: 25px;
+            left: 18px;
+            right: 18px;
+        }
+
+        .sidebar-bottom a {
+            display: block;
+            color: #aeb5bb;
+            text-decoration: none;
+            font-size: 13px;
+            padding: 8px 12px;
+        }
+
+        /* =========================
+           MAIN
+        ========================= */
+
+        .main {
+            margin-left: 250px;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            background: white;
+            height: 75px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 35px;
+            border-bottom: 1px solid #e3e5e8;
+        }
+
+        .topbar h1 {
+            font-size: 24px;
+            color: #222;
+        }
+
+        .admin-user {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .content {
+            padding: 30px 35px 50px;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: #8b6b24;
+            text-decoration: none;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        /* =========================
+           BOOKING HEADER
+        ========================= */
+
+        .booking-header {
+            background: white;
+            border-radius: 14px;
+            padding: 28px;
+            border: 1px solid #e5e7ea;
+            margin-bottom: 25px;
+        }
+
+        .booking-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 20px;
+        }
+
+        .booking-title h2 {
+            font-size: 25px;
+            margin-bottom: 8px;
+        }
+
+        .booking-title p {
+            color: #777;
+            font-size: 14px;
+        }
+
+        /* =========================
+           STATUS
+        ========================= */
+
+        .status {
+            display: inline-block;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .pending {
+            background: #fff4d8;
+            color: #9b721b;
+        }
+
+        .confirmed {
+            background: #e4f4ff;
+            color: #176b9d;
+        }
+
+        .completed {
+            background: #e4f6e9;
+            color: #26783b;
+        }
+
+        .cancelled {
+            background: #ffe5e5;
+            color: #b63838;
+        }
+
+        /* =========================
+           DETAILS
+        ========================= */
+
+        .details-card {
+            background: white;
+            border: 1px solid #e5e7ea;
+            border-radius: 14px;
+            margin-bottom: 25px;
+            overflow: hidden;
+        }
+
+        .details-title {
+            padding: 20px 25px;
+            border-bottom: 1px solid #e5e7ea;
+        }
+
+        .details-title h2 {
+            font-size: 18px;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .detail-item {
+            padding: 22px 25px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .detail-item:nth-child(odd) {
+            border-right: 1px solid #eee;
+        }
+
+        .detail-label {
+            color: #888;
+            font-size: 12px;
+            text-transform: uppercase;
+            margin-bottom: 7px;
+        }
+
+        .detail-value {
+            color: #222;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .notes {
+            padding: 22px 25px;
+        }
+
+        .notes p {
+            color: #555;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-top: 8px;
+        }
+
+        /* =========================
+           CUSTOMER CARD
+        ========================= */
+
+        .customer-card {
+            background: white;
+            border: 1px solid #e5e7ea;
+            border-radius: 14px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .customer-card h2 {
+            font-size: 18px;
+            margin-bottom: 18px;
+        }
+
+        .customer-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .avatar {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: #d6a84f;
+            color: #111820;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .customer-info h3 {
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .customer-info p {
+            color: #777;
+            font-size: 13px;
+        }
+
+        /* =========================
+           ACTIONS
+        ========================= */
+
+        .actions {
+            background: white;
+            border: 1px solid #e5e7ea;
+            border-radius: 14px;
+            padding: 25px;
+        }
+
+        .actions h2 {
+            font-size: 18px;
+            margin-bottom: 18px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 11px 18px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+        }
+
+        .back-button {
+            background: #eef0f2;
+            color: #333;
+        }
+
+        .booking-id {
+            color: #999;
+            font-size: 12px;
+            margin-top: 8px;
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 800px) {
+
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+
+            .sidebar-bottom {
+                position: relative;
+                left: 0;
+                bottom: 0;
+                margin-top: 20px;
+            }
+
+            .main {
+                margin-left: 0;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .detail-item:nth-child(odd) {
+                border-right: none;
+            }
+
+            .booking-title {
+                flex-direction: column;
+            }
+
+            .topbar {
+                padding: 0 20px;
+            }
+
+            .content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- =========================
+     SIDEBAR
+========================= -->
+
+<div class="sidebar">
+
+    <div class="brand">
+        <h2>SMART STUDIO</h2>
+        <p>PHOTOGRAPHY MANAGEMENT</p>
+    </div>
+
+    <div class="menu">
+
+        <div class="menu-title">Main</div>
+
+        <a href="{% url 'admin_dashboard' %}">
+            <span class="menu-icon">⌂</span>
+            Dashboard
+        </a>
+
+        <a href="{% url 'booking_management' %}" class="active">
+            <span class="menu-icon">▣</span>
+            Bookings
+        </a>
+
+        <a href="{% url 'customer_management' %}">
+            <span class="menu-icon">♙</span>
+            Customers
+        </a>
+
+        <a href="{% url 'album_management' %}">
+            <span class="menu-icon">▤</span>
+            Albums
+        </a>
+
+        <a href="{% url 'photo_management' %}">
+            <span class="menu-icon">▧</span>
+            Photos
+        </a>
+
+        <div class="menu-title">System</div>
+
+        <a href="/admin/">
+            <span class="menu-icon">⚙</span>
+            Django Admin
+        </a>
+
+        <a href="/">
+            <span class="menu-icon">↗</span>
+            View Website
+        </a>
+
+    </div>
+
+    <div class="sidebar-bottom">
+        <a href="{% url 'logout' %}">
+            Logout
+        </a>
+    </div>
+
+</div>
+
+
+<!-- =========================
+     MAIN
+========================= -->
+
+<div class="main">
+
+    <div class="topbar">
+
+        <h1>Booking Details</h1>
+
+        <div class="admin-user">
+            Admin: {{ request.user.username }}
+        </div>
+
+    </div>
+
+
+    <div class="content">
+
+        <a href="{% url 'booking_management' %}" class="back-link">
+            ← Back to Bookings
+        </a>
+
+
+        <!-- BOOKING HEADER -->
+
+        <div class="booking-header">
+
+            <div class="booking-title">
+
+                <div>
+
+                    <h2>
+                        {{ booking.service }}
+                    </h2>
+
+                    <p>
+                        Booking for
+                        <strong>{{ booking.customer.username }}</strong>
+                    </p>
+
+                    <div class="booking-id">
+                        Booking ID: #{{ booking.id }}
+                    </div>
+
+                </div>
+
+
+                <div>
+
+                    {% if booking.status == "Pending" %}
+
+                        <span class="status pending">
+                            Pending
+                        </span>
+
+                    {% elif booking.status == "Confirmed" %}
+
+                        <span class="status confirmed">
+                            Confirmed
+                        </span>
+
+                    {% elif booking.status == "Completed" %}
+
+                        <span class="status completed">
+                            Completed
+                        </span>
+
+                    {% else %}
+
+                        <span class="status cancelled">
+                            {{ booking.status }}
+                        </span>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- BOOKING INFORMATION -->
+
+        <div class="details-card">
+
+            <div class="details-title">
+                <h2>Booking Information</h2>
+            </div>
+
+            <div class="details-grid">
+
+                <div class="detail-item">
+
+                    <div class="detail-label">
+                        Service
+                    </div>
+
+                    <div class="detail-value">
+                        {{ booking.service }}
+                    </div>
+
+                </div>
+
+
+                <div class="detail-item">
+
+                    <div class="detail-label">
+                        Package
+                    </div>
+
+                    <div class="detail-value">
+                        {{ booking.package }}
+                    </div>
+
+                </div>
+
+
+                <div class="detail-item">
+
+                    <div class="detail-label">
+                        Booking Date
+                    </div>
+
+                    <div class="detail-value">
+                        {{ booking.booking_date|date:"d M Y" }}
+                    </div>
+
+                </div>
+
+
+                <div class="detail-item">
+
+                    <div class="detail-label">
+                        Booking Time
+                    </div>
+
+                    <div class="detail-value">
+                        {{ booking.booking_time|time:"h:i A" }}
+                    </div>
+
+                </div>
+
+
+                <div class="detail-item">
+
+                    <div class="detail-label">
+                        Location
+                    </div>
+
+                    <div class="detail-value">
+                        {{ booking.location }}
+                    </div>
+
+                </div>
+
+
+                <div class="detail-item">
+
+                    <div class="detail-label">
+                        Current Status
+                    </div>
+
+                    <div class="detail-value">
+                        {{ booking.status }}
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="notes">
+
+                <div class="detail-label">
+                    Customer Notes
+                </div>
+
+                <p>
+                    {% if booking.notes %}
+                        {{ booking.notes }}
+                    {% else %}
+                        No special requirements were added.
+                    {% endif %}
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- CUSTOMER INFORMATION -->
+
+        <div class="customer-card">
+
+            <h2>Customer Information</h2>
+
+            <div class="customer-info">
+
+                <div class="avatar">
+                    {{ booking.customer.username|first|upper }}
+                </div>
+
+                <div>
+
+                    <h3>
+                        {{ booking.customer.username }}
+                    </h3>
+
+                    <p>
+                        {{ booking.customer.email|default:"No email available" }}
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ACTIONS -->
+
+       <!-- =========================
+     BOOKING ACTIONS
+========================= -->
+
+<div class="actions">
+
+    <h2>Booking Actions</h2>
+
+    <div class="button-group">
+
+        {% if booking.status == "Pending" %}
+
+            <form method="POST"
+                  action="{% url 'update_booking_status' booking.id 'Confirmed' %}">
+                {% csrf_token %}
+
+                <button type="submit"
+                        class="button"
+                        style="background:#e4f4ff;color:#176b9d;">
+                    ✓ Confirm Booking
+                </button>
+            </form>
+
+            <form method="POST"
+                  action="{% url 'update_booking_status' booking.id 'Cancelled' %}">
+                {% csrf_token %}
+
+                <button type="submit"
+                        class="button"
+                        style="background:#ffe5e5;color:#b63838;">
+                    ✕ Cancel Booking
+                </button>
+            </form>
+
+        {% elif booking.status == "Confirmed" %}
+
+            <form method="POST"
+                  action="{% url 'update_booking_status' booking.id 'Completed' %}">
+                {% csrf_token %}
+
+                <button type="submit"
+                        class="button"
+                        style="background:#e4f6e9;color:#26783b;">
+                    ✓ Mark as Completed
+                </button>
+            </form>
+
+            <form method="POST"
+                  action="{% url 'update_booking_status' booking.id 'Cancelled' %}">
+                {% csrf_token %}
+
+                <button type="submit"
+                        class="button"
+                        style="background:#ffe5e5;color:#b63838;">
+                    ✕ Cancel Booking
+                </button>
+            </form>
+
+        {% elif booking.status == "Completed" %}
+
+            <span style="
+                padding:11px 18px;
+                background:#e4f6e9;
+                color:#26783b;
+                border-radius:7px;
+                font-size:13px;
+                font-weight:bold;
+            ">
+                ✓ Booking Completed
+            </span>
+
+        {% elif booking.status == "Cancelled" %}
+
+            <span style="
+                padding:11px 18px;
+                background:#ffe5e5;
+                color:#b63838;
+                border-radius:7px;
+                font-size:13px;
+                font-weight:bold;
+            ">
+                ✕ Booking Cancelled
+            </span>
+
+        {% endif %}
+
+        <a href="{% url 'booking_management' %}"
+           class="button back-button">
+            ← Back to Booking Management
+        </a>
+
+    </div>
+
+</div>
+    </div>
+
+</div>
+
+</body>
+</html>

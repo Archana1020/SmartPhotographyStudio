@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Notifications | Smart Photography Studio</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #f5f6f8;
+            color: #222;
+        }
+
+        /* =========================
+           SIDEBAR
+        ========================= */
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 250px;
+            height: 100vh;
+            background: #111820;
+            color: white;
+            padding: 28px 18px;
+        }
+
+        .brand {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .brand h2 {
+            font-size: 20px;
+            letter-spacing: 2px;
+            color: #d6a84f;
+        }
+
+        .brand p {
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            color: #aaa;
+            margin-top: 5px;
+        }
+
+        .menu-title {
+            font-size: 11px;
+            color: #777;
+            margin: 20px 12px 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .menu a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: #c8c8c8;
+            padding: 13px 14px;
+            border-radius: 8px;
+            margin-bottom: 5px;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .menu a:hover {
+            background: #1c2630;
+            color: white;
+        }
+
+        .menu a.active {
+            background: #d6a84f;
+            color: #111820;
+            font-weight: bold;
+        }
+
+        .logout {
+            position: absolute;
+            bottom: 25px;
+            left: 18px;
+            right: 18px;
+        }
+
+        .logout button {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #333;
+            border-radius: 8px;
+            background: transparent;
+            color: #ccc;
+            cursor: pointer;
+        }
+
+        .logout button:hover {
+            background: #1c2630;
+            color: white;
+        }
+
+        /* =========================
+           MAIN CONTENT
+        ========================= */
+
+        .main {
+            margin-left: 250px;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            height: 75px;
+            background: white;
+            border-bottom: 1px solid #e5e5e5;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 35px;
+        }
+
+        .topbar h1 {
+            font-size: 24px;
+            color: #222;
+        }
+
+        .user-name {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .content {
+            padding: 35px;
+        }
+
+        /* =========================
+           HEADER
+        ========================= */
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .page-header h2 {
+            font-size: 24px;
+            color: #222;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            background: #111820;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 7px;
+            font-size: 13px;
+        }
+
+        .back-btn:hover {
+            background: #d6a84f;
+            color: #111820;
+        }
+
+        /* =========================
+           NOTIFICATION CARD
+        ========================= */
+
+        .notification-card {
+            background: white;
+            border-radius: 12px;
+            padding: 22px;
+            margin-bottom: 15px;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+        }
+
+        .notification-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .notification-title h3 {
+            font-size: 17px;
+            color: #222;
+        }
+
+        .notification-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: #f8edd7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .notification-message {
+            color: #555;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-left: 48px;
+        }
+
+        .notification-time {
+            color: #999;
+            font-size: 12px;
+            margin-top: 12px;
+            margin-left: 48px;
+        }
+
+        /* =========================
+           EMPTY STATE
+        ========================= */
+
+        .empty-box {
+            background: white;
+            border-radius: 12px;
+            padding: 60px 30px;
+            text-align: center;
+            border: 1px solid #e5e7eb;
+        }
+
+        .empty-icon {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .empty-box h3 {
+            font-size: 20px;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .empty-box p {
+            color: #888;
+            font-size: 14px;
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 800px) {
+
+            .sidebar {
+                width: 210px;
+            }
+
+            .main {
+                margin-left: 210px;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .topbar {
+                padding: 0 20px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- =========================
+         SIDEBAR
+    ========================= -->
+
+    <div class="sidebar">
+
+        <div class="brand">
+            <h2>SMART STUDIO</h2>
+            <p>PHOTOGRAPHY STUDIO</p>
+        </div>
+
+        <div class="menu">
+
+            <div class="menu-title">
+                Customer Menu
+            </div>
+
+            <a href="{% url 'dashboard' %}">
+                🏠
+                <span>Dashboard</span>
+            </a>
+
+            <a href="{% url 'create_booking' %}">
+                📷
+                <span>Book a Session</span>
+            </a>
+
+            <a href="{% url 'my_bookings' %}">
+                📅
+                <span>My Bookings</span>
+            </a>
+
+            <a href="{% url 'my_albums' %}">
+                🖼️
+                <span>My Albums</span>
+            </a>
+
+            <a href="{% url 'my_photos' %}">
+                📸
+                <span>My Photos</span>
+            </a>
+
+            <a href="{% url 'profile' %}">
+                👤
+                <span>My Profile</span>
+            </a>
+
+            <a href="{% url 'notifications' %}" class="active">
+                🔔
+                <span>Notifications</span>
+            </a>
+
+            <div class="menu-title">
+                Other
+            </div>
+
+            <a href="/">
+                🌐
+                <span>View Website</span>
+            </a>
+
+        </div>
+
+        <div class="logout">
+
+            <form method="POST" action="{% url 'logout' %}">
+
+                {% csrf_token %}
+
+                <button type="submit">
+                    🚪 Logout
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         MAIN CONTENT
+    ========================= -->
+
+    <div class="main">
+
+        <div class="topbar">
+
+            <h1>Notifications</h1>
+
+            <div class="user-name">
+                Welcome, {{ request.user.first_name|default:request.user.username }}
+            </div>
+
+        </div>
+
+
+        <div class="content">
+
+            <div class="page-header">
+
+                <h2>Recent Notifications</h2>
+
+                <a href="{% url 'dashboard' %}" class="back-btn">
+                    ← Back to Dashboard
+                </a>
+
+            </div>
+
+
+            {% if notifications %}
+
+                {% for notification in notifications %}
+
+                    <div class="notification-card">
+
+                        <div class="notification-title">
+
+                            <div class="notification-icon">
+                                🔔
+                            </div>
+
+                            <h3>
+                                {{ notification.title }}
+                            </h3>
+
+                        </div>
+
+                        <div class="notification-message">
+                            {{ notification.message }}
+                        </div>
+
+                        <div class="notification-time">
+                            🕒 {{ notification.created_at|date:"d M Y, h:i A" }}
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <div class="empty-box">
+
+                    <div class="empty-icon">
+                        🔔
+                    </div>
+
+                    <h3>
+                        No Notifications Yet
+                    </h3>
+
+                    <p>
+                        You will see booking updates and other important messages here.
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

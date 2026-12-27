@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+```
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Book a Session | Smart Studio</title>
+
+<style>
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: Arial, Helvetica, sans-serif;
+        background: #f5f3ef;
+        color: #222;
+    }
+
+    /* NAVBAR */
+
+    .navbar {
+        min-height: 70px;
+        background: #111;
+        color: white;
+
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        padding: 15px 7%;
+    }
+
+    .logo {
+        font-size: 22px;
+        font-weight: bold;
+        letter-spacing: 3px;
+    }
+
+    .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+    }
+
+    .nav-links a {
+        color: white;
+        text-decoration: none;
+        font-size: 14px;
+    }
+
+    .nav-links a:hover {
+        color: #d6b36a;
+    }
+
+    .logout-btn {
+        background: #d6b36a;
+        color: #111;
+        border: none;
+
+        padding: 10px 18px;
+
+        cursor: pointer;
+        font-weight: bold;
+        border-radius: 3px;
+    }
+
+    /* HERO */
+
+    .hero {
+        min-height: 300px;
+
+        display: flex;
+        align-items: center;
+
+        padding: 60px 7%;
+
+        background:
+            linear-gradient(
+                rgba(0, 0, 0, 0.68),
+                rgba(0, 0, 0, 0.68)
+            ),
+            url("https://images.unsplash.com/photo-1529634597503-139d3726fed5?auto=format&fit=crop&w=1600&q=80");
+
+        background-size: cover;
+        background-position: center;
+
+        color: white;
+    }
+
+    .hero-content {
+        max-width: 700px;
+    }
+
+    .hero-label {
+        color: #d6b36a;
+        letter-spacing: 3px;
+        font-size: 13px;
+        text-transform: uppercase;
+        margin-bottom: 15px;
+    }
+
+    .hero h1 {
+        font-size: 46px;
+        margin-bottom: 15px;
+    }
+
+    .hero h1 span {
+        color: #d6b36a;
+    }
+
+    .hero p {
+        color: #ddd;
+        line-height: 1.7;
+        font-size: 16px;
+    }
+
+    /* MAIN */
+
+    .container {
+        width: 86%;
+        max-width: 1100px;
+        margin: 50px auto;
+    }
+
+    .booking-layout {
+        display: grid;
+
+        grid-template-columns:
+            0.8fr 1.5fr;
+
+        gap: 30px;
+
+        align-items: start;
+    }
+
+    /* INFORMATION CARD */
+
+    .info-card {
+        background: #111;
+        color: white;
+
+        border-radius: 8px;
+
+        padding: 35px;
+
+        box-shadow:
+            0 5px 20px
+            rgba(0, 0, 0, 0.08);
+    }
+
+    .info-card h2 {
+        font-size: 26px;
+        margin-bottom: 15px;
+    }
+
+    .info-card > p {
+        color: #bbb;
+        line-height: 1.7;
+        font-size: 14px;
+        margin-bottom: 30px;
+    }
+
+    .info-item {
+        display: flex;
+        gap: 15px;
+
+        margin-bottom: 25px;
+    }
+
+    .info-icon {
+        font-size: 25px;
+        width: 35px;
+    }
+
+    .info-item h3 {
+        font-size: 16px;
+        margin-bottom: 5px;
+    }
+
+    .info-item p {
+        color: #aaa;
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    /* FORM CARD */
+
+    .form-card {
+        background: white;
+
+        border-radius: 8px;
+
+        padding: 35px;
+
+        box-shadow:
+            0 5px 20px
+            rgba(0, 0, 0, 0.08);
+    }
+
+    .form-title {
+        margin-bottom: 28px;
+    }
+
+    .form-title h2 {
+        font-size: 28px;
+        margin-bottom: 8px;
+    }
+
+    .form-title p {
+        color: #777;
+        font-size: 14px;
+    }
+
+    /* DJANGO FORM */
+
+    .form-card p {
+        margin-bottom: 20px;
+    }
+
+    .form-card label {
+        display: block;
+
+        margin-bottom: 8px;
+
+        font-size: 14px;
+        font-weight: bold;
+    }
+
+    .form-card input,
+    .form-card select,
+    .form-card textarea {
+        width: 100%;
+
+        padding: 13px 14px;
+
+        border: 1px solid #ddd;
+
+        border-radius: 4px;
+
+        font-family: Arial, Helvetica, sans-serif;
+
+        font-size: 14px;
+
+        outline: none;
+
+        background: white;
+    }
+
+    .form-card input:focus,
+    .form-card select:focus,
+    .form-card textarea:focus {
+        border-color: #d6b36a;
+
+        box-shadow:
+            0 0 0 2px
+            rgba(214, 179, 106, 0.15);
+    }
+
+    .form-card textarea {
+        min-height: 110px;
+        resize: vertical;
+    }
+
+    .form-card ul.errorlist {
+        list-style: none;
+
+        color: #b00020;
+
+        font-size: 13px;
+
+        margin-bottom: 7px;
+    }
+
+    /* BUTTON */
+
+    .submit-button {
+        width: 100%;
+
+        background: #111;
+
+        color: white;
+
+        border: none;
+
+        padding: 15px;
+
+        border-radius: 4px;
+
+        cursor: pointer;
+
+        font-size: 15px;
+
+        font-weight: bold;
+
+        transition: 0.2s;
+    }
+
+    .submit-button:hover {
+        background: #d6b36a;
+        color: #111;
+    }
+
+    /* BACK */
+
+    .back-section {
+        text-align: center;
+        margin-top: 35px;
+    }
+
+    .back-button {
+        display: inline-block;
+
+        background: #111;
+
+        color: white;
+
+        text-decoration: none;
+
+        padding: 13px 25px;
+
+        border-radius: 3px;
+
+        font-size: 14px;
+    }
+
+    .back-button:hover {
+        background: #d6b36a;
+        color: #111;
+    }
+
+    /* FOOTER */
+
+    footer {
+        background: #111;
+
+        color: #aaa;
+
+        text-align: center;
+
+        padding: 25px;
+
+        margin-top: 70px;
+
+        font-size: 13px;
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 850px) {
+
+        .booking-layout {
+            grid-template-columns: 1fr;
+        }
+
+    }
+
+    @media (max-width: 650px) {
+
+        .navbar {
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .nav-links {
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .hero {
+            padding: 50px 25px;
+        }
+
+        .hero h1 {
+            font-size: 35px;
+        }
+
+        .container {
+            width: 90%;
+        }
+
+        .form-card,
+        .info-card {
+            padding: 25px;
+        }
+
+    }
+
+</style>
+```
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+```
+<div class="logo">
+    SMART STUDIO
+</div>
+
+<div class="nav-links">
+
+    <a href="/">
+        Home
+    </a>
+
+    <a href="/accounts/dashboard/">
+        Dashboard
+    </a>
+
+    <a href="/accounts/my-bookings/">
+        My Bookings
+    </a>
+
+    <a href="/accounts/my-albums/">
+        My Albums
+    </a>
+
+    <a href="/accounts/profile/">
+        Profile
+    </a>
+
+    <form
+        method="POST"
+        action="/accounts/logout/"
+        style="display:inline;"
+    >
+
+        {% csrf_token %}
+
+        <button
+            type="submit"
+            class="logout-btn"
+        >
+            Logout
+        </button>
+
+    </form>
+
+</div>
+```
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+```
+<div class="hero-content">
+
+    <div class="hero-label">
+        Smart Studio Reservations
+    </div>
+
+    <h1>
+        Book Your <span>Session</span>
+    </h1>
+
+    <p>
+        Tell us about your special occasion and
+        we'll help turn your moments into beautiful memories.
+    </p>
+
+</div>
+```
+
+</section>
+
+<!-- MAIN -->
+
+<main class="container">
+
+```
+<div class="booking-layout">
+
+
+    <!-- INFORMATION -->
+
+    <div class="info-card">
+
+        <h2>
+            Let's Capture Your Story
+        </h2>
+
+        <p>
+            Complete the booking form with your
+            session details. Our studio team can
+            then manage your photography request.
+        </p>
+
+
+        <div class="info-item">
+
+            <div class="info-icon">
+                📷
+            </div>
+
+            <div>
+
+                <h3>
+                    Professional Photography
+                </h3>
+
+                <p>
+                    Quality photography for your
+                    important moments.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="info-item">
+
+            <div class="info-icon">
+                📅
+            </div>
+
+            <div>
+
+                <h3>
+                    Flexible Scheduling
+                </h3>
+
+                <p>
+                    Select a convenient date and
+                    time for your session.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="info-item">
+
+            <div class="info-icon">
+                💎
+            </div>
+
+            <div>
+
+                <h3>
+                    Custom Packages
+                </h3>
+
+                <p>
+                    Choose the photography package
+                    that suits your requirements.
+                </p>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- BOOKING FORM -->
+
+    <div class="form-card">
+
+
+        <div class="form-title">
+
+            <h2>
+                Session Details
+            </h2>
+
+            <p>
+                Please provide the information below.
+            </p>
+
+        </div>
+
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+
+            <button
+                type="submit"
+                class="submit-button"
+            >
+                Confirm Photography Booking
+            </button>
+
+        </form>
+
+
+    </div>
+
+
+</div>
+
+
+<!-- BACK -->
+
+<div class="back-section">
+
+    <a
+        href="/accounts/dashboard/"
+        class="back-button"
+    >
+        ← Back to Dashboard
+    </a>
+
+</div>
+```
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+
+```
+© 2026 Smart Studio.
+Photography • Memories • Moments
+```
+
+</footer>
+
+</body>
+
+</html>

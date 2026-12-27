@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Booking Management - Smart Studio</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f5f6f8;
+            color: #222;
+        }
+
+        /* =========================
+           SIDEBAR
+        ========================= */
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 250px;
+            height: 100vh;
+            background: #111820;
+            color: white;
+            padding: 28px 18px;
+        }
+
+        .brand {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .brand h1 {
+            font-size: 23px;
+            letter-spacing: 3px;
+            color: #d6a84f;
+        }
+
+        .brand p {
+            font-size: 11px;
+            color: #aab0b7;
+            margin-top: 7px;
+            letter-spacing: 1px;
+        }
+
+        .menu-title {
+            font-size: 11px;
+            color: #777f89;
+            letter-spacing: 1.5px;
+            margin: 22px 12px 10px;
+        }
+
+        .sidebar a {
+            display: block;
+            text-decoration: none;
+            color: #d6d9dd;
+            padding: 13px 14px;
+            margin-bottom: 5px;
+            border-radius: 7px;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .sidebar a:hover {
+            background: #202a34;
+            color: #d6a84f;
+        }
+
+        .sidebar a.active {
+            background: #d6a84f;
+            color: #111820;
+            font-weight: bold;
+        }
+
+        /* =========================
+           LOGOUT
+        ========================= */
+
+        .logout-area {
+            position: absolute;
+            bottom: 25px;
+            left: 18px;
+            right: 18px;
+        }
+
+        .logout-button {
+            width: 100%;
+            border: 1px solid #39434d;
+            background: transparent;
+            color: #d6d9dd;
+            padding: 11px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .logout-button:hover {
+            background: #202a34;
+            color: #d6a84f;
+        }
+
+        /* =========================
+           MAIN
+        ========================= */
+
+        .main {
+            margin-left: 250px;
+            padding: 35px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .topbar h2 {
+            font-size: 28px;
+            color: #111820;
+        }
+
+        .topbar p {
+            margin-top: 6px;
+            color: #777;
+            font-size: 14px;
+        }
+
+        .admin-info {
+            background: white;
+            padding: 11px 16px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            font-size: 13px;
+        }
+
+        .admin-info strong {
+            color: #111820;
+        }
+
+        /* =========================
+           STATISTICS
+        ========================= */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            border-left: 4px solid #d6a84f;
+        }
+
+        .stat-card h4 {
+            font-size: 12px;
+            color: #777;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            margin-bottom: 10px;
+        }
+
+        .stat-card h3 {
+            font-size: 28px;
+            color: #111820;
+        }
+
+        /* =========================
+           BOOKING CONTAINER
+        ========================= */
+
+        .booking-container {
+            background: white;
+            border-radius: 13px;
+            padding: 25px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.05);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+        }
+
+        .section-header h3 {
+            font-size: 20px;
+            color: #111820;
+        }
+
+        .section-header span {
+            color: #777;
+            font-size: 13px;
+        }
+
+        /* =========================
+           SEARCH AND FILTER
+        ========================= */
+
+        .filter-box {
+            background: #f8f9fa;
+            border: 1px solid #eeeeee;
+            border-radius: 10px;
+            padding: 18px;
+            margin-bottom: 22px;
+        }
+
+        .filter-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 12px;
+        }
+
+        .filter-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr auto;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .filter-input,
+        .filter-select {
+            width: 100%;
+            padding: 11px 12px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            background: white;
+            font-size: 13px;
+            outline: none;
+        }
+
+        .filter-input:focus,
+        .filter-select:focus {
+            border-color: #d6a84f;
+        }
+
+        .clear-button {
+            border: none;
+            background: #111820;
+            color: white;
+            padding: 11px 17px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .clear-button:hover {
+            background: #d6a84f;
+            color: #111820;
+        }
+
+        .result-count {
+            margin-top: 12px;
+            font-size: 12px;
+            color: #777;
+        }
+
+        /* =========================
+           TABLE
+        ========================= */
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1100px;
+        }
+
+        thead {
+            background: #f4f5f7;
+        }
+
+        th {
+            text-align: left;
+            padding: 14px 12px;
+            font-size: 12px;
+            color: #555;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 16px 12px;
+            border-bottom: 1px solid #eee;
+            font-size: 13px;
+            vertical-align: middle;
+        }
+
+        tbody tr:hover {
+            background: #fafafa;
+        }
+
+        .customer-name {
+            font-weight: bold;
+            color: #222;
+        }
+
+        .service {
+            color: #555;
+        }
+
+        .date {
+            font-weight: bold;
+            color: #333;
+        }
+
+        .time {
+            color: #777;
+        }
+
+        /* =========================
+           VIEW DETAILS
+        ========================= */
+
+        .details-button {
+            display: inline-block;
+            padding: 8px 14px;
+            background: #d6a84f;
+            color: #111820;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .details-button:hover {
+            background: #111820;
+            color: white;
+        }
+
+        /* =========================
+           STATUS
+        ========================= */
+
+        .status-form {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .status-select {
+            padding: 8px 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            background: white;
+            font-size: 12px;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .status-select:focus {
+            border-color: #d6a84f;
+        }
+
+        .update-button {
+            border: none;
+            background: #111820;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .update-button:hover {
+            background: #d6a84f;
+            color: #111820;
+        }
+
+        /* =========================
+           EMPTY STATE
+        ========================= */
+
+        .empty {
+            text-align: center;
+            padding: 55px 20px;
+            color: #777;
+        }
+
+        .empty h3 {
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .empty p {
+            font-size: 14px;
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 1100px) {
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .filter-row {
+                grid-template-columns: 1fr 1fr;
+            }
+
+        }
+
+        @media (max-width: 700px) {
+
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+
+            .logout-area {
+                position: relative;
+                left: auto;
+                right: auto;
+                bottom: auto;
+                margin-top: 20px;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 20px;
+            }
+
+            .topbar {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-row {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         SIDEBAR
+    ========================= -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <h1>
+                SMART STUDIO
+            </h1>
+
+            <p>
+                PHOTOGRAPHY MANAGEMENT
+            </p>
+
+        </div>
+
+
+        <div class="menu-title">
+            MAIN
+        </div>
+
+
+        <a href="/accounts/admin-dashboard/">
+            Dashboard
+        </a>
+
+
+        <a
+            href="/accounts/booking-management/"
+            class="active"
+        >
+            Bookings
+        </a>
+
+
+        <a href="/accounts/customer-management/">
+            Customers
+        </a>
+
+
+        <a href="/accounts/album-management/">
+            Albums
+        </a>
+
+
+        <a href="/accounts/photo-management/">
+            Photos
+        </a>
+
+
+        <div class="menu-title">
+            SYSTEM
+        </div>
+
+
+        <a href="/admin/">
+            Django Admin
+        </a>
+
+
+        <a href="/">
+            View Website
+        </a>
+
+
+        <div class="logout-area">
+
+            <form
+                method="POST"
+                action="/accounts/logout/"
+            >
+
+                {% csrf_token %}
+
+                <button
+                    type="submit"
+                    class="logout-button"
+                >
+                    Logout
+                </button>
+
+            </form>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =========================
+         MAIN
+    ========================= -->
+
+    <main class="main">
+
+
+        <!-- TOP BAR -->
+
+        <div class="topbar">
+
+            <div>
+
+                <h2>
+                    Booking Management
+                </h2>
+
+                <p>
+                    Manage customer photography bookings and their status.
+                </p>
+
+            </div>
+
+
+            <div class="admin-info">
+
+                Logged in as:
+
+                <strong>
+                    {{ request.user.username }}
+                </strong>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =========================
+             STATISTICS
+        ========================= -->
+
+        <section class="stats">
+
+
+            <div class="stat-card">
+
+                <h4>
+                    Total Bookings
+                </h4>
+
+                <h3>
+                    {{ total_bookings }}
+                </h3>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <h4>
+                    Pending
+                </h4>
+
+                <h3>
+                    {{ pending_bookings }}
+                </h3>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <h4>
+                    Confirmed
+                </h4>
+
+                <h3>
+                    {{ confirmed_bookings }}
+                </h3>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <h4>
+                    Completed
+                </h4>
+
+                <h3>
+                    {{ completed_bookings }}
+                </h3>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <h4>
+                    Cancelled
+                </h4>
+
+                <h3>
+                    {{ cancelled_bookings }}
+                </h3>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =========================
+             BOOKINGS
+        ========================= -->
+
+        <section class="booking-container">
+
+
+            <div class="section-header">
+
+                <h3>
+                    All Customer Bookings
+                </h3>
+
+                <span>
+
+                    {{ total_bookings }}
+
+                    booking{{ total_bookings|pluralize }}
+
+                </span>
+
+            </div>
+
+
+
+            <!-- =========================
+                 SEARCH AND FILTER
+            ========================= -->
+
+            <div class="filter-box">
+
+                <div class="filter-title">
+                    Search & Filter Bookings
+                </div>
+
+
+                <div class="filter-row">
+
+
+                    <!-- SEARCH -->
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        class="filter-input"
+                        placeholder="🔎 Search customer, service, location..."
+                    >
+
+
+                    <!-- SERVICE -->
+
+                    <select
+                        id="serviceFilter"
+                        class="filter-select"
+                    >
+
+                        <option value="">
+                            All Services
+                        </option>
+
+                        <option value="Wedding">
+                            Wedding Photography
+                        </option>
+
+                        <option value="Birthday">
+                            Birthday Photography
+                        </option>
+
+                        <option value="Pre-Wedding">
+                            Pre-Wedding Photography
+                        </option>
+
+                        <option value="Baby Shoot">
+                            Baby Shoot
+                        </option>
+
+                        <option value="Portrait">
+                            Portrait Photography
+                        </option>
+
+                        <option value="Other">
+                            Other
+                        </option>
+
+                    </select>
+
+
+
+                    <!-- STATUS -->
+
+                    <select
+                        id="statusFilter"
+                        class="filter-select"
+                    >
+
+                        <option value="">
+                            All Status
+                        </option>
+
+                        <option value="Pending">
+                            Pending
+                        </option>
+
+                        <option value="Confirmed">
+                            Confirmed
+                        </option>
+
+                        <option value="Completed">
+                            Completed
+                        </option>
+
+                        <option value="Cancelled">
+                            Cancelled
+                        </option>
+
+                    </select>
+
+
+
+                    <!-- CLEAR -->
+
+                    <button
+                        type="button"
+                        class="clear-button"
+                        onclick="clearFilters()"
+                    >
+                        CLEAR
+                    </button>
+
+
+                </div>
+
+
+                <div
+                    class="result-count"
+                    id="resultCount"
+                >
+                    Showing {{ total_bookings }} booking{{ total_bookings|pluralize }}
+                </div>
+
+
+            </div>
+
+
+
+            {% if bookings %}
+
+
+            <div class="table-wrapper">
+
+
+                <table>
+
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Customer
+                            </th>
+
+                            <th>
+                                Service
+                            </th>
+
+                            <th>
+                                Date
+                            </th>
+
+                            <th>
+                                Time
+                            </th>
+
+                            <th>
+                                Location
+                            </th>
+
+                            <th>
+                                Package
+                            </th>
+
+                            <th>
+                                Status
+                            </th>
+
+                            <th>
+                                Action
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+
+                    <tbody id="bookingTable">
+
+
+                        {% for booking in bookings %}
+
+
+                        <tr
+                            class="booking-row"
+                            data-customer="{{ booking.customer.username|lower }}"
+                            data-service="{{ booking.get_service_display|lower }}"
+                            data-status="{{ booking.status }}"
+                            data-location="{{ booking.location|lower }}"
+                        >
+
+
+                            <!-- CUSTOMER -->
+
+                            <td>
+
+                                <div class="customer-name">
+
+                                    {{ booking.customer.username }}
+
+                                </div>
+
+                            </td>
+
+
+
+                            <!-- SERVICE -->
+
+                            <td>
+
+                                <div class="service">
+
+                                    {{ booking.get_service_display }}
+
+                                </div>
+
+                            </td>
+
+
+
+                            <!-- DATE -->
+
+                            <td>
+
+                                <div class="date">
+
+                                    {{ booking.booking_date }}
+
+                                </div>
+
+                            </td>
+
+
+
+                            <!-- TIME -->
+
+                            <td>
+
+                                <div class="time">
+
+                                    {{ booking.booking_time }}
+
+                                </div>
+
+                            </td>
+
+
+
+                            <!-- LOCATION -->
+
+                            <td>
+
+                                {{ booking.location }}
+
+                            </td>
+
+
+
+                            <!-- PACKAGE -->
+
+                            <td>
+
+                                {{ booking.package }}
+
+                            </td>
+
+
+
+                            <!-- STATUS -->
+
+                            <td>
+
+                                <form
+                                    method="POST"
+                                    class="status-form"
+                                >
+
+                                    {% csrf_token %}
+
+
+                                    <input
+                                        type="hidden"
+                                        name="booking_id"
+                                        value="{{ booking.id }}"
+                                    >
+
+
+                                    <select
+                                        name="status"
+                                        class="status-select"
+                                    >
+
+                                        <option
+                                            value="Pending"
+                                            {% if booking.status == 'Pending' %}
+                                                selected
+                                            {% endif %}
+                                        >
+                                            Pending
+                                        </option>
+
+
+                                        <option
+                                            value="Confirmed"
+                                            {% if booking.status == 'Confirmed' %}
+                                                selected
+                                            {% endif %}
+                                        >
+                                            Confirmed
+                                        </option>
+
+
+                                        <option
+                                            value="Completed"
+                                            {% if booking.status == 'Completed' %}
+                                                selected
+                                            {% endif %}
+                                        >
+                                            Completed
+                                        </option>
+
+
+                                        <option
+                                            value="Cancelled"
+                                            {% if booking.status == 'Cancelled' %}
+                                                selected
+                                            {% endif %}
+                                        >
+                                            Cancelled
+                                        </option>
+
+                                    </select>
+
+
+                                    <button
+                                        type="submit"
+                                        class="update-button"
+                                    >
+                                        UPDATE
+                                    </button>
+
+                                </form>
+
+                            </td>
+
+
+
+                            <!-- ACTION -->
+
+                            <td>
+
+                                <a
+                                    href="{% url 'booking_detail' booking.id %}"
+                                    class="details-button"
+                                >
+                                    View Details
+                                </a>
+
+                            </td>
+
+
+                        </tr>
+
+
+                        {% endfor %}
+
+
+                    </tbody>
+
+
+                </table>
+
+
+            </div>
+
+
+            {% else %}
+
+
+            <div class="empty">
+
+                <h3>
+                    No bookings yet
+                </h3>
+
+                <p>
+                    Customer bookings will appear here when they make a booking.
+                </p>
+
+            </div>
+
+
+            {% endif %}
+
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- =========================
+         SEARCH / FILTER SCRIPT
+    ========================= -->
+
+    <script>
+
+        const searchInput =
+            document.getElementById("searchInput");
+
+        const serviceFilter =
+            document.getElementById("serviceFilter");
+
+        const statusFilter =
+            document.getElementById("statusFilter");
+
+        const rows =
+            document.querySelectorAll(".booking-row");
+
+        const resultCount =
+            document.getElementById("resultCount");
+
+
+        function filterBookings() {
+
+            const searchText =
+                searchInput.value.toLowerCase().trim();
+
+            const selectedService =
+                serviceFilter.value.toLowerCase();
+
+            const selectedStatus =
+                statusFilter.value;
+
+
+            let visibleCount = 0;
+
+
+            rows.forEach(function(row) {
+
+                const customer =
+                    row.dataset.customer;
+
+                const service =
+                    row.dataset.service;
+
+                const status =
+                    row.dataset.status;
+
+                const location =
+                    row.dataset.location;
+
+
+                const searchMatch =
+                    customer.includes(searchText) ||
+                    service.includes(searchText) ||
+                    location.includes(searchText);
+
+
+                const serviceMatch =
+                    selectedService === "" ||
+                    service.includes(selectedService.toLowerCase());
+
+
+                const statusMatch =
+                    selectedStatus === "" ||
+                    status === selectedStatus;
+
+
+                if (
+                    searchMatch &&
+                    serviceMatch &&
+                    statusMatch
+                ) {
+
+                    row.style.display = "";
+
+                    visibleCount++;
+
+                }
+
+                else {
+
+                    row.style.display = "none";
+
+                }
+
+            });
+
+
+            resultCount.textContent =
+                "Showing " +
+                visibleCount +
+                " booking" +
+                (visibleCount !== 1 ? "s" : "");
+
+        }
+
+
+        function clearFilters() {
+
+            searchInput.value = "";
+
+            serviceFilter.value = "";
+
+            statusFilter.value = "";
+
+            filterBookings();
+
+        }
+
+
+        searchInput.addEventListener(
+            "input",
+            filterBookings
+        );
+
+
+        serviceFilter.addEventListener(
+            "change",
+            filterBookings
+        );
+
+
+        statusFilter.addEventListener(
+            "change",
+            filterBookings
+        );
+
+    </script>
+
+
+</body>
+
+</html>

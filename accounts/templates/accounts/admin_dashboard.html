@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | Smart Studio</title>
+
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f5f6f8;
+            color: #20242a;
+        }
+
+
+        /* =========================
+           SIDEBAR
+        ========================= */
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+
+            width: 250px;
+            height: 100vh;
+
+            background: #111820;
+            color: white;
+
+            padding: 28px 18px;
+
+            display: flex;
+            flex-direction: column;
+
+            z-index: 1000;
+        }
+
+
+        .brand {
+            padding: 0 12px 30px;
+            border-bottom: 1px solid #29313a;
+        }
+
+
+        .brand h1 {
+            font-size: 21px;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+
+
+        .brand p {
+            margin-top: 7px;
+            font-size: 12px;
+            color: #8f9aa5;
+            letter-spacing: 1px;
+        }
+
+
+        .menu-title {
+            margin: 30px 12px 12px;
+
+            font-size: 10px;
+            font-weight: bold;
+
+            color: #737f8b;
+
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+
+        .menu a {
+            display: flex;
+            align-items: center;
+
+            gap: 13px;
+
+            padding: 13px 14px;
+
+            margin-bottom: 5px;
+
+            color: #c8d0d8;
+
+            text-decoration: none;
+
+            border-radius: 8px;
+
+            font-size: 14px;
+
+            transition: 0.2s;
+        }
+
+
+        .menu a:hover {
+            background: #202a34;
+            color: white;
+        }
+
+
+        .menu a.active {
+            background: #d6a84f;
+            color: #111820;
+            font-weight: bold;
+        }
+
+
+        .menu-icon {
+            width: 20px;
+            text-align: center;
+            font-size: 16px;
+        }
+
+
+        .sidebar-bottom {
+            margin-top: auto;
+
+            border-top: 1px solid #29313a;
+
+            padding-top: 18px;
+        }
+
+
+        .admin-user {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+
+            padding: 10px;
+        }
+
+
+        .admin-avatar {
+            width: 38px;
+            height: 38px;
+
+            border-radius: 50%;
+
+            background: #d6a84f;
+            color: #111820;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-weight: bold;
+        }
+
+
+        .admin-user strong {
+            display: block;
+            font-size: 13px;
+        }
+
+
+        .admin-user span {
+            display: block;
+            margin-top: 3px;
+
+            font-size: 11px;
+            color: #87929d;
+        }
+
+
+        .logout-button {
+            width: 100%;
+
+            margin-top: 12px;
+
+            padding: 11px;
+
+            border: 1px solid #353f49;
+            border-radius: 7px;
+
+            background: transparent;
+
+            color: #cbd2d8;
+
+            cursor: pointer;
+
+            font-size: 13px;
+        }
+
+
+        .logout-button:hover {
+            background: #252e37;
+            color: white;
+        }
+
+
+
+        /* =========================
+           MAIN CONTENT
+        ========================= */
+
+        .main {
+            margin-left: 250px;
+
+            min-height: 100vh;
+
+            padding: 30px 38px;
+        }
+
+
+        /* TOP BAR */
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            margin-bottom: 35px;
+        }
+
+
+        .page-title h2 {
+            font-size: 28px;
+            font-weight: 600;
+        }
+
+
+        .page-title p {
+            margin-top: 7px;
+
+            color: #7b848e;
+
+            font-size: 14px;
+        }
+
+
+        .view-site {
+            display: inline-block;
+
+            padding: 11px 18px;
+
+            border: 1px solid #d9dde1;
+
+            border-radius: 7px;
+
+            background: white;
+
+            color: #30363c;
+
+            text-decoration: none;
+
+            font-size: 13px;
+        }
+
+
+        .view-site:hover {
+            background: #f0f1f2;
+        }
+
+
+
+        /* =========================
+           STATISTICS
+        ========================= */
+
+        .stats {
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 18px;
+
+            margin-bottom: 35px;
+        }
+
+
+        .stat-card {
+            background: white;
+
+            border: 1px solid #e4e7ea;
+
+            border-radius: 10px;
+
+            padding: 22px;
+
+            box-shadow:
+                0 2px 8px rgba(0, 0, 0, 0.03);
+        }
+
+
+        .stat-top {
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+        }
+
+
+        .stat-label {
+            font-size: 12px;
+
+            color: #7c858e;
+
+            text-transform: uppercase;
+
+            letter-spacing: 0.7px;
+        }
+
+
+        .stat-icon {
+            width: 38px;
+            height: 38px;
+
+            border-radius: 8px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            background: #f4f0e7;
+
+            font-size: 17px;
+        }
+
+
+        .stat-number {
+            margin-top: 16px;
+
+            font-size: 30px;
+
+            font-weight: 600;
+
+            color: #151a1f;
+        }
+
+
+        .stat-description {
+            margin-top: 6px;
+
+            color: #9299a0;
+
+            font-size: 11px;
+        }
+
+
+
+        /* =========================
+           SECTION
+        ========================= */
+
+        .section {
+            background: white;
+
+            border: 1px solid #e4e7ea;
+
+            border-radius: 10px;
+
+            margin-bottom: 25px;
+
+            overflow: hidden;
+
+            box-shadow:
+                0 2px 8px rgba(0, 0, 0, 0.03);
+        }
+
+
+        .section-header {
+            padding: 20px 22px;
+
+            border-bottom: 1px solid #e8eaec;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+        }
+
+
+        .section-header h3 {
+            font-size: 17px;
+
+            font-weight: 600;
+        }
+
+
+        .section-header p {
+            margin-top: 5px;
+
+            font-size: 12px;
+
+            color: #89919a;
+        }
+
+
+        .section-link {
+            color: #9b7427;
+
+            text-decoration: none;
+
+            font-size: 13px;
+
+            font-weight: 600;
+        }
+
+
+
+        /* =========================
+           QUICK ACTIONS
+        ========================= */
+
+        .quick-actions {
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 15px;
+
+            padding: 22px;
+        }
+
+
+        .action {
+            padding: 18px;
+
+            border: 1px solid #e5e8eb;
+
+            border-radius: 8px;
+
+            text-decoration: none;
+
+            color: #252b31;
+
+            transition: 0.2s;
+        }
+
+
+        .action:hover {
+            border-color: #d6a84f;
+
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+
+        .action-icon {
+            font-size: 22px;
+
+            margin-bottom: 12px;
+        }
+
+
+        .action h4 {
+            font-size: 14px;
+        }
+
+
+        .action p {
+            margin-top: 5px;
+
+            font-size: 11px;
+
+            color: #89919a;
+
+            line-height: 1.5;
+        }
+
+
+
+        /* =========================
+           SYSTEM INFORMATION
+        ========================= */
+
+        .system-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 18px;
+
+            padding: 22px;
+        }
+
+
+        .system-card {
+            border: 1px solid #e5e8eb;
+
+            border-radius: 8px;
+
+            padding: 18px;
+        }
+
+
+        .system-card span {
+            display: block;
+
+            font-size: 11px;
+
+            color: #8b939b;
+
+            margin-bottom: 7px;
+        }
+
+
+        .system-card strong {
+            font-size: 20px;
+
+            font-weight: 600;
+        }
+
+
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        .footer {
+            text-align: center;
+
+            padding: 25px 0 10px;
+
+            color: #969da4;
+
+            font-size: 11px;
+        }
+
+
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 1100px) {
+
+            .stats {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+            .quick-actions {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+        }
+
+
+        @media (max-width: 800px) {
+
+            .sidebar {
+                width: 210px;
+            }
+
+            .main {
+                margin-left: 210px;
+
+                padding: 25px;
+            }
+
+            .system-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+
+        @media (max-width: 650px) {
+
+            .sidebar {
+                position: relative;
+
+                width: 100%;
+
+                height: auto;
+            }
+
+            .sidebar-bottom {
+                margin-top: 20px;
+            }
+
+            .main {
+                margin-left: 0;
+
+                padding: 20px;
+            }
+
+            .stats,
+            .quick-actions {
+                grid-template-columns: 1fr;
+            }
+
+            .topbar {
+                flex-direction: column;
+
+                align-items: flex-start;
+
+                gap: 15px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     SIDEBAR
+===================================================== -->
+
+<aside class="sidebar">
+
+
+    <div class="brand">
+
+        <h1>SMART STUDIO</h1>
+
+        <p>PHOTOGRAPHY MANAGEMENT</p>
+
+    </div>
+
+
+    <div class="menu-title">
+        Main Menu
+    </div>
+
+
+    <nav class="menu">
+
+        <a
+            href="{% url 'admin_dashboard' %}"
+            class="active"
+        >
+            <span class="menu-icon">▦</span>
+            Dashboard
+        </a>
+
+
+        <a
+            href="{% url 'booking_management' %}"
+        >
+            <span class="menu-icon">◷</span>
+            Bookings
+        </a>
+
+
+        <a
+            href="{% url 'customer_management' %}"
+        >
+            <span class="menu-icon">♙</span>
+            Customers
+        </a>
+        <a
+    href="{% url 'album_management' %}"
+>
+    <span class="menu-icon">▧</span>
+    Albums
+</a>
+    </nav>
+
+
+    <div class="menu-title">
+        System
+    </div>
+
+
+    <nav class="menu">
+
+        <a href="/admin/">
+            <span class="menu-icon">⚙</span>
+            Django Admin
+        </a>
+
+
+        <a href="/">
+            <span class="menu-icon">↗</span>
+            View Website
+        </a>
+
+    </nav>
+
+
+    <div class="sidebar-bottom">
+
+
+        <div class="admin-user">
+
+            <div class="admin-avatar">
+                {{ request.user.username|first|upper }}
+            </div>
+
+
+            <div>
+
+                <strong>
+                    {{ request.user.username }}
+                </strong>
+
+                <span>
+                    Studio Administrator
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <form
+            method="POST"
+            action="/accounts/logout/"
+        >
+
+            {% csrf_token %}
+
+            <button
+                type="submit"
+                class="logout-button"
+            >
+                Logout
+            </button>
+
+        </form>
+
+
+    </div>
+
+
+</aside>
+
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main class="main">
+
+
+    <!-- TOP BAR -->
+
+    <header class="topbar">
+
+
+        <div class="page-title">
+
+            <h2>
+                Dashboard
+            </h2>
+
+            <p>
+                Welcome back. Here's what's happening at your studio.
+            </p>
+
+        </div>
+
+
+        <a
+            href="/"
+            class="view-site"
+        >
+            View Website ↗
+        </a>
+
+
+    </header>
+
+
+
+    <!-- =================================================
+         STATISTICS
+    ================================================= -->
+
+    <section class="stats">
+
+
+        <div class="stat-card">
+
+            <div class="stat-top">
+
+                <span class="stat-label">
+                    Total Customers
+                </span>
+
+                <div class="stat-icon">
+                    ♙
+                </div>
+
+            </div>
+
+            <div class="stat-number">
+                {{ total_customers }}
+            </div>
+
+            <div class="stat-description">
+                Registered studio customers
+            </div>
+
+        </div>
+
+
+
+        <div class="stat-card">
+
+            <div class="stat-top">
+
+                <span class="stat-label">
+                    Total Bookings
+                </span>
+
+                <div class="stat-icon">
+                    ◷
+                </div>
+
+            </div>
+
+            <div class="stat-number">
+                {{ total_bookings }}
+            </div>
+
+            <div class="stat-description">
+                All photography bookings
+            </div>
+
+        </div>
+
+
+
+        <div class="stat-card">
+
+            <div class="stat-top">
+
+                <span class="stat-label">
+                    Confirmed
+                </span>
+
+                <div class="stat-icon">
+                    ✓
+                </div>
+
+            </div>
+
+            <div class="stat-number">
+                {{ confirmed_bookings }}
+            </div>
+
+            <div class="stat-description">
+                Confirmed photography sessions
+            </div>
+
+        </div>
+
+
+
+        <div class="stat-card">
+
+            <div class="stat-top">
+
+                <span class="stat-label">
+                    Pending
+                </span>
+
+                <div class="stat-icon">
+                    !
+                </div>
+
+            </div>
+
+            <div class="stat-number">
+                {{ pending_bookings }}
+            </div>
+
+            <div class="stat-description">
+                Bookings waiting for approval
+            </div>
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =================================================
+         QUICK ACTIONS
+    ================================================= -->
+
+    <section class="section">
+
+
+        <div class="section-header">
+
+            <div>
+
+                <h3>
+                    Quick Management
+                </h3>
+
+                <p>
+                    Manage the main areas of your photography studio.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="quick-actions">
+
+
+            <a
+                href="{% url 'booking_management' %}"
+                class="action"
+            >
+
+                <div class="action-icon">
+                    📅
+                </div>
+
+                <h4>
+                    Manage Bookings
+                </h4>
+
+                <p>
+                    View, monitor and manage customer photography bookings.
+                </p>
+
+            </a>
+
+
+
+            <a
+                href="{% url 'customer_management' %}"
+                class="action"
+            >
+
+                <div class="action-icon">
+                    👥
+                </div>
+
+                <h4>
+                    Manage Customers
+                </h4>
+
+                <p>
+                    View registered customers and their studio activity.
+                </p>
+
+            </a>
+<a
+    href="{% url 'album_management' %}"
+    class="action"
+>
+
+
+           
+                <div class="action-icon">
+                    🖼️
+                </div>
+
+                <h4>
+                    Manage Albums
+                </h4>
+
+                <p>
+                    Create and manage customer photography albums.
+                </p>
+
+            </a>
+<a
+    href="{% url 'photo_management' %}"
+    class="action"
+>
+
+                <div class="action-icon">
+                    📷
+                </div>
+
+                <h4>
+                    Manage Photos
+                </h4>
+
+                <p>
+                    Upload and organize photos inside customer albums.
+                </p>
+
+            </a>
+
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =================================================
+         STUDIO OVERVIEW
+    ================================================= -->
+
+    <section class="section">
+
+
+        <div class="section-header">
+
+            <div>
+
+                <h3>
+                    Studio Overview
+                </h3>
+
+                <p>
+                    Current photography management statistics.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="system-grid">
+
+
+            <div class="system-card">
+
+                <span>
+                    TOTAL ALBUMS
+                </span>
+
+                <strong>
+                    {{ total_albums }}
+                </strong>
+
+            </div>
+
+
+            <div class="system-card">
+
+                <span>
+                    TOTAL PHOTOS
+                </span>
+
+                <strong>
+                    {{ total_photos }}
+                </strong>
+
+            </div>
+
+
+            <div class="system-card">
+
+                <span>
+                    PENDING BOOKINGS
+                </span>
+
+                <strong>
+                    {{ pending_bookings }}
+                </strong>
+
+            </div>
+
+
+            <div class="system-card">
+
+                <span>
+                    CONFIRMED BOOKINGS
+                </span>
+
+                <strong>
+                    {{ confirmed_bookings }}
+                </strong>
+
+            </div>
+
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        Smart Photography Studio Management System
+        • Admin Panel
+        • 2026
+
+    </footer>
+
+
+</main>
+
+
+</body>
+
+</html>

@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Album Management - Smart Studio</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f5f6f8;
+            color: #222;
+        }
+
+        /* =========================
+           SIDEBAR
+        ========================= */
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 250px;
+            height: 100vh;
+            background: #111820;
+            color: white;
+            padding: 28px 18px;
+        }
+
+        .brand {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .brand h1 {
+            font-size: 23px;
+            letter-spacing: 3px;
+            color: #d6a84f;
+        }
+
+        .brand p {
+            font-size: 11px;
+            color: #aab0b7;
+            margin-top: 7px;
+            letter-spacing: 1px;
+        }
+
+        .menu-title {
+            font-size: 11px;
+            color: #777f89;
+            letter-spacing: 1.5px;
+            margin: 22px 12px 10px;
+        }
+
+        .sidebar a {
+            display: block;
+            text-decoration: none;
+            color: #d6d9dd;
+            padding: 13px 14px;
+            margin-bottom: 5px;
+            border-radius: 7px;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .sidebar a:hover {
+            background: #202a34;
+            color: #d6a84f;
+        }
+
+        .sidebar a.active {
+            background: #d6a84f;
+            color: #111820;
+            font-weight: bold;
+        }
+
+        /* =========================
+           LOGOUT
+        ========================= */
+
+        .logout-area {
+            position: absolute;
+            bottom: 25px;
+            left: 18px;
+            right: 18px;
+        }
+
+        .logout-button {
+            width: 100%;
+            border: 1px solid #39434d;
+            background: transparent;
+            color: #d6d9dd;
+            padding: 11px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .logout-button:hover {
+            background: #202a34;
+            color: #d6a84f;
+        }
+
+        /* =========================
+           MAIN
+        ========================= */
+
+        .main {
+            margin-left: 250px;
+            padding: 35px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .topbar h2 {
+            font-size: 28px;
+            color: #111820;
+        }
+
+        .topbar p {
+            margin-top: 6px;
+            color: #777;
+            font-size: 14px;
+        }
+
+        .admin-info {
+            background: white;
+            padding: 11px 16px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            font-size: 13px;
+        }
+
+        .admin-info strong {
+            color: #111820;
+        }
+
+        /* =========================
+           STATISTICS
+        ========================= */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            border-left: 4px solid #d6a84f;
+        }
+
+        .stat-card h4 {
+            font-size: 12px;
+            color: #777;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            margin-bottom: 10px;
+        }
+
+        .stat-card h3 {
+            font-size: 28px;
+            color: #111820;
+        }
+
+        /* =========================
+           CREATE ALBUM
+        ========================= */
+
+        .create-container {
+            background: white;
+            border-radius: 13px;
+            padding: 28px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.05);
+        }
+
+        .create-header {
+            margin-bottom: 22px;
+        }
+
+        .create-header h3 {
+            font-size: 20px;
+            color: #111820;
+        }
+
+        .create-header p {
+            margin-top: 6px;
+            color: #777;
+            font-size: 13px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-size: 13px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 13px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            font-size: 13px;
+            font-family: Arial, Helvetica, sans-serif;
+            outline: none;
+            background: white;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #d6a84f;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .create-button {
+            margin-top: 20px;
+            background: #111820;
+            color: white;
+            border: none;
+            padding: 13px 24px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .create-button:hover {
+            background: #d6a84f;
+            color: #111820;
+        }
+
+        /* =========================
+           ALBUM SECTION
+        ========================= */
+
+        .album-container {
+            background: white;
+            border-radius: 13px;
+            padding: 25px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.05);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+        }
+
+        .section-header h3 {
+            font-size: 20px;
+            color: #111820;
+        }
+
+        .section-header span {
+            color: #777;
+            font-size: 13px;
+        }
+
+        /* =========================
+           ALBUM GRID
+        ========================= */
+
+        .album-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .album-card {
+            border: 1px solid #eee;
+            border-radius: 11px;
+            overflow: hidden;
+            background: white;
+            transition: 0.2s;
+        }
+
+        .album-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.09);
+        }
+
+        .album-cover {
+            height: 170px;
+            background: linear-gradient(
+                135deg,
+                #111820,
+                #37414c
+            );
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 48px;
+        }
+
+        .album-info {
+            padding: 18px;
+        }
+
+        .album-title {
+            font-size: 17px;
+            font-weight: bold;
+            color: #222;
+            margin-bottom: 7px;
+        }
+
+        .customer-name {
+            color: #b08332;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .album-description {
+            color: #777;
+            font-size: 12px;
+            line-height: 1.5;
+            min-height: 35px;
+            margin-bottom: 14px;
+        }
+
+        .album-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 12px;
+            border-top: 1px solid #eee;
+        }
+
+        .photo-count {
+            color: #555;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .album-date {
+            color: #999;
+            font-size: 11px;
+        }
+
+        /* =========================
+           EMPTY STATE
+        ========================= */
+
+        .empty {
+            text-align: center;
+            padding: 60px 20px;
+            color: #777;
+        }
+
+        .empty-icon {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .empty h3 {
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .empty p {
+            font-size: 14px;
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 1000px) {
+
+            .album-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+        @media (max-width: 700px) {
+
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+
+            .logout-area {
+                position: relative;
+                left: auto;
+                right: auto;
+                bottom: auto;
+                margin-top: 20px;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 20px;
+            }
+
+            .topbar {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full {
+                grid-column: auto;
+            }
+
+            .album-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         SIDEBAR
+    ========================= -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <h1>
+                SMART STUDIO
+            </h1>
+
+            <p>
+                PHOTOGRAPHY MANAGEMENT
+            </p>
+
+        </div>
+
+
+        <div class="menu-title">
+            MAIN
+        </div>
+
+
+        <a href="/accounts/admin-dashboard/">
+            Dashboard
+        </a>
+
+
+        <a href="/accounts/booking-management/">
+            Bookings
+        </a>
+
+
+        <a href="/accounts/customer-management/">
+            Customers
+        </a>
+
+
+        <a
+            href="/accounts/album-management/"
+            class="active"
+        >
+            Albums
+        </a>
+
+
+        <a href="/accounts/photo-management/">
+            Photos
+        </a>
+
+
+        <div class="menu-title">
+            SYSTEM
+        </div>
+
+
+        <a href="/admin/">
+            Django Admin
+        </a>
+
+
+        <a href="/">
+            View Website
+        </a>
+
+
+        <div class="logout-area">
+
+            <form
+                method="POST"
+                action="/accounts/logout/"
+            >
+
+                {% csrf_token %}
+
+                <button
+                    type="submit"
+                    class="logout-button"
+                >
+                    Logout
+                </button>
+
+            </form>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =========================
+         MAIN CONTENT
+    ========================= -->
+
+    <main class="main">
+
+
+        <!-- =========================
+             TOP BAR
+        ========================= -->
+
+        <div class="topbar">
+
+            <div>
+
+                <h2>
+                    Album Management
+                </h2>
+
+                <p>
+                    Manage customer photography albums and their photos.
+                </p>
+
+            </div>
+
+
+            <div class="admin-info">
+
+                Logged in as:
+
+                <strong>
+                    {{ request.user.username }}
+                </strong>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =========================
+             STATISTICS
+        ========================= -->
+
+        <section class="stats">
+
+
+            <div class="stat-card">
+
+                <h4>
+                    Total Albums
+                </h4>
+
+                <h3>
+                    {{ total_albums }}
+                </h3>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <h4>
+                    Customer Albums
+                </h4>
+
+                <h3>
+                    {{ customer_albums }}
+                </h3>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <h4>
+                    Total Photos
+                </h4>
+
+                <h3>
+                    {{ total_photos }}
+                </h3>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =========================
+             CREATE NEW ALBUM
+        ========================= -->
+
+        <section class="create-container">
+
+            <div class="create-header">
+
+                <h3>
+                    Create New Album
+                </h3>
+
+                <p>
+                    Create a photography album for a customer.
+                </p>
+
+            </div>
+
+
+            <form
+                method="POST"
+                action="{% url 'album_management' %}"
+            >
+
+                {% csrf_token %}
+
+
+                <div class="form-grid">
+
+
+                    <!-- CUSTOMER -->
+
+                    <div class="form-group">
+
+                        <label for="customer">
+                            Select Customer
+                        </label>
+
+                        <select
+                            id="customer"
+                            name="customer"
+                            required
+                        >
+
+                            <option value="">
+                                -- Select Customer --
+                            </option>
+
+                            {% for customer in customers %}
+
+                                <option value="{{ customer.id }}">
+
+                                    {{ customer.username }}
+
+                                    {% if customer.first_name %}
+                                        - {{ customer.first_name }} {{ customer.last_name }}
+                                    {% endif %}
+
+                                </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+
+
+                    <!-- ALBUM TITLE -->
+
+                    <div class="form-group">
+
+                        <label for="title">
+                            Album Title
+                        </label>
+
+                        <input
+                            type="text"
+                            id="title"
+                            name="title"
+                            placeholder="Example: Arun & Priya Wedding"
+                            required
+                        >
+
+                    </div>
+
+
+
+                    <!-- DESCRIPTION -->
+
+                    <div class="form-group full">
+
+                        <label for="description">
+                            Album Description
+                        </label>
+
+                        <textarea
+                            id="description"
+                            name="description"
+                            placeholder="Enter a short description about this album..."
+                        ></textarea>
+
+                    </div>
+
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="create-button"
+                >
+                    + Create Album
+                </button>
+
+
+            </form>
+
+        </section>
+
+
+
+        <!-- =========================
+             ALBUMS
+        ========================= -->
+
+        <section class="album-container">
+
+
+            <div class="section-header">
+
+                <h3>
+                    All Photography Albums
+                </h3>
+
+                <span>
+
+                    {{ total_albums }}
+
+                    album{{ total_albums|pluralize }}
+
+                </span>
+
+            </div>
+
+
+            {% if albums %}
+
+
+                <div class="album-grid">
+
+
+                    {% for album in albums %}
+
+
+                        <div class="album-card">
+
+
+                            <!-- ALBUM COVER -->
+
+                            <div class="album-cover">
+
+                                🖼️
+
+                            </div>
+
+
+                            <!-- ALBUM INFORMATION -->
+
+                            <div class="album-info">
+
+
+                                <div class="album-title">
+
+                                    {{ album.title }}
+
+                                </div>
+
+
+                                <div class="customer-name">
+
+                                    Customer:
+                                    {{ album.customer.username }}
+
+                                </div>
+
+
+                                <div class="album-description">
+
+                                    {% if album.description %}
+
+                                        {{ album.description }}
+
+                                    {% else %}
+
+                                        No album description provided.
+
+                                    {% endif %}
+
+                                </div>
+
+
+                                <div class="album-meta">
+
+
+                                    <div class="photo-count">
+
+                                        📸
+
+                                        {{ album.photos.count }}
+
+                                        photo{{ album.photos.count|pluralize }}
+
+                                    </div>
+
+
+                                    <div class="album-date">
+
+                                        {{ album.created_at|date:"d M Y" }}
+
+                                    </div>
+
+
+                                </div>
+
+
+                            </div>
+
+
+                        </div>
+
+
+                    {% endfor %}
+
+
+                </div>
+
+
+            {% else %}
+
+
+                <div class="empty">
+
+
+                    <div class="empty-icon">
+                        🖼️
+                    </div>
+
+
+                    <h3>
+                        No Albums Yet
+                    </h3>
+
+
+                    <p>
+                        Create your first customer album using the form above.
+                    </p>
+
+
+                </div>
+
+
+            {% endif %}
+
+
+        </section>
+
+
+    </main>
+
+
+</body>
+
+</html>

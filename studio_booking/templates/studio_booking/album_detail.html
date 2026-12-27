@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>{{ album.title }} | Smart Studio</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #111;
+            color: white;
+        }
+
+        /* ================= NAVBAR ================= */
+
+        nav {
+            height: 75px;
+
+            background: #111;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 7%;
+
+            border-bottom: 1px solid #292929;
+
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 21px;
+
+            font-weight: bold;
+
+            letter-spacing: 2px;
+
+            color: white;
+        }
+
+        .logo span {
+            color: #d4af37;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: #bbb;
+
+            text-decoration: none;
+
+            font-size: 14px;
+
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #d4af37;
+        }
+
+        /* ================= HERO ================= */
+
+        .hero {
+            padding: 70px 20px 65px;
+
+            text-align: center;
+
+            background:
+                linear-gradient(
+                    rgba(0,0,0,0.55),
+                    rgba(0,0,0,0.75)
+                ),
+                url("https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=1600&q=80");
+
+            background-size: cover;
+            background-position: center;
+        }
+
+        .small-title {
+            color: #d4af37;
+
+            text-transform: uppercase;
+
+            letter-spacing: 3px;
+
+            font-size: 12px;
+
+            margin-bottom: 15px;
+        }
+
+        .hero h1 {
+            font-size: 44px;
+
+            margin-bottom: 15px;
+
+            letter-spacing: 1px;
+        }
+
+        .hero p {
+            max-width: 650px;
+
+            margin: auto;
+
+            color: #ccc;
+
+            font-size: 15px;
+
+            line-height: 1.7;
+        }
+
+        /* ================= CONTENT ================= */
+
+        .page {
+            max-width: 1400px;
+
+            margin: auto;
+
+            padding: 55px 6% 80px;
+
+            background: #111;
+        }
+
+        /* ================= GALLERY HEADER ================= */
+
+        .gallery-header {
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            margin-bottom: 30px;
+
+            padding-bottom: 20px;
+
+            border-bottom: 1px solid #292929;
+        }
+
+        .gallery-header h2 {
+            font-size: 22px;
+        }
+
+        .photo-count {
+            color: #999;
+
+            font-size: 13px;
+        }
+
+        /* ================= GALLERY ================= */
+
+        .gallery {
+
+            columns: 3 300px;
+
+            column-gap: 22px;
+        }
+
+        .photo-card {
+
+            break-inside: avoid;
+
+            margin-bottom: 22px;
+
+            position: relative;
+
+            overflow: hidden;
+
+            border-radius: 10px;
+
+            background: #1c1c1c;
+
+            cursor: pointer;
+        }
+
+        .photo-card img {
+
+            width: 100%;
+
+            display: block;
+
+            transition:
+                transform 0.5s ease,
+                opacity 0.5s ease;
+        }
+
+        .photo-card:hover img {
+
+            transform: scale(1.04);
+
+            opacity: 0.82;
+        }
+
+        .photo-overlay {
+
+            position: absolute;
+
+            left: 0;
+            right: 0;
+            bottom: 0;
+
+            padding: 35px 18px 18px;
+
+            background:
+                linear-gradient(
+                    transparent,
+                    rgba(0,0,0,0.85)
+                );
+
+            opacity: 0;
+
+            transition: 0.3s;
+        }
+
+        .photo-card:hover .photo-overlay {
+            opacity: 1;
+        }
+
+        .caption {
+
+            color: white;
+
+            font-size: 14px;
+
+            line-height: 1.5;
+        }
+
+        /* ================= EMPTY ================= */
+
+        .empty {
+
+            background: #1a1a1a;
+
+            border: 1px solid #292929;
+
+            border-radius: 12px;
+
+            text-align: center;
+
+            padding: 80px 20px;
+
+            margin-bottom: 40px;
+        }
+
+        .empty-icon {
+
+            font-size: 50px;
+
+            margin-bottom: 20px;
+        }
+
+        .empty h2 {
+
+            font-size: 24px;
+
+            margin-bottom: 10px;
+        }
+
+        .empty p {
+
+            color: #999;
+
+            font-size: 14px;
+        }
+
+        /* ================= BUTTON ================= */
+
+        .back-link {
+
+            display: block;
+
+            width: fit-content;
+
+            margin: 45px auto 0;
+
+            padding: 13px 24px;
+
+            background: white;
+
+            color: #111;
+
+            text-decoration: none;
+
+            border-radius: 7px;
+
+            font-size: 14px;
+
+            font-weight: bold;
+
+            transition: 0.3s;
+        }
+
+        .back-link:hover {
+
+            background: #d4af37;
+
+            color: #111;
+
+            transform: translateY(-2px);
+        }
+
+        /* ================= FOOTER ================= */
+
+        footer {
+
+            background: #080808;
+
+            color: #777;
+
+            text-align: center;
+
+            padding: 25px 20px;
+
+            border-top: 1px solid #222;
+
+            font-size: 13px;
+        }
+
+        /* ================= LIGHTBOX ================= */
+
+        .lightbox {
+
+            display: none;
+
+            position: fixed;
+
+            inset: 0;
+
+            background: rgba(0,0,0,0.94);
+
+            z-index: 1000;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 30px;
+        }
+
+        .lightbox.active {
+
+            display: flex;
+        }
+
+        .lightbox img {
+
+            max-width: 92vw;
+
+            max-height: 88vh;
+
+            object-fit: contain;
+
+            border-radius: 5px;
+
+            box-shadow:
+                0 20px 60px rgba(0,0,0,0.5);
+        }
+
+        .close-lightbox {
+
+            position: absolute;
+
+            top: 20px;
+
+            right: 30px;
+
+            color: white;
+
+            font-size: 35px;
+
+            cursor: pointer;
+
+            font-weight: 300;
+
+            transition: 0.3s;
+        }
+
+        .close-lightbox:hover {
+
+            color: #d4af37;
+        }
+
+        /* ================= MOBILE ================= */
+
+        @media (max-width: 700px) {
+
+            nav {
+
+                padding: 0 20px;
+
+            }
+
+            .logo {
+
+                font-size: 16px;
+
+            }
+
+            .nav-links {
+
+                gap: 12px;
+
+            }
+
+            .nav-links a {
+
+                font-size: 11px;
+
+            }
+
+            .hero {
+
+                padding: 55px 20px;
+
+            }
+
+            .hero h1 {
+
+                font-size: 31px;
+
+            }
+
+            .hero p {
+
+                font-size: 14px;
+
+            }
+
+            .page {
+
+                padding: 40px 18px 60px;
+
+            }
+
+            .gallery {
+
+                columns: 1;
+
+            }
+
+            .gallery-header {
+
+                align-items: flex-start;
+
+                gap: 10px;
+
+            }
+
+            .gallery-header h2 {
+
+                font-size: 19px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav>
+
+        <div class="logo">
+
+            SMART <span>STUDIO</span>
+
+        </div>
+
+
+        <div class="nav-links">
+
+            <a href="/">
+                Home
+            </a>
+
+            <a href="/accounts/dashboard/">
+                Dashboard
+            </a>
+
+            <a href="/accounts/my-albums/">
+                My Albums
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- ================= HERO ================= -->
+
+    <section class="hero">
+
+        <div class="small-title">
+            Photography Album
+        </div>
+
+        <h1>
+            {{ album.title }}
+        </h1>
+
+        {% if album.description %}
+
+            <p>
+                {{ album.description }}
+            </p>
+
+        {% else %}
+
+            <p>
+                A collection of beautiful memories captured by Smart Studio.
+            </p>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- ================= PAGE ================= -->
+
+    <main class="page">
+
+
+        {% if photos %}
+
+
+            <!-- GALLERY HEADER -->
+
+            <div class="gallery-header">
+
+                <h2>
+                    Photo Gallery
+                </h2>
+
+                <div class="photo-count">
+
+                    {{ photos|length }} Photos
+
+                </div>
+
+            </div>
+
+
+            <!-- GALLERY -->
+
+            <div class="gallery">
+
+                {% for photo in photos %}
+
+                    <div
+                        class="photo-card"
+                        onclick="openLightbox('{{ photo.image.url }}')"
+                    >
+
+                        <img
+                            src="{{ photo.image.url }}"
+                            alt="{{ photo.caption|default:'Studio Photo' }}"
+                        >
+
+
+                        {% if photo.caption %}
+
+                            <div class="photo-overlay">
+
+                                <div class="caption">
+
+                                    {{ photo.caption }}
+
+                                </div>
+
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+
+        {% else %}
+
+
+            <!-- EMPTY -->
+
+            <div class="empty">
+
+                <div class="empty-icon">
+                    📷
+                </div>
+
+                <h2>
+                    No Photos Yet
+                </h2>
+
+                <p>
+                    Photos will appear here when they are uploaded to this album.
+                </p>
+
+            </div>
+
+
+        {% endif %}
+
+
+        <!-- BACK -->
+
+        <a
+            href="/accounts/my-albums/"
+            class="back-link"
+        >
+
+            ← Back to My Albums
+
+        </a>
+
+
+    </main>
+
+
+    <!-- ================= LIGHTBOX ================= -->
+
+    <div
+        class="lightbox"
+        id="lightbox"
+        onclick="closeLightbox()"
+    >
+
+        <span
+            class="close-lightbox"
+            onclick="closeLightbox()"
+        >
+            ×
+        </span>
+
+
+        <img
+            id="lightbox-image"
+            src=""
+            alt="Full size photo"
+            onclick="event.stopPropagation()"
+        >
+
+    </div>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        © 2026 Smart Studio · Professional Photography Management
+
+    </footer>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script>
+
+        function openLightbox(imageUrl) {
+
+            const lightbox =
+                document.getElementById("lightbox");
+
+            const image =
+                document.getElementById("lightbox-image");
+
+            image.src = imageUrl;
+
+            lightbox.classList.add("active");
+
+            document.body.style.overflow = "hidden";
+        }
+
+
+        function closeLightbox() {
+
+            const lightbox =
+                document.getElementById("lightbox");
+
+            lightbox.classList.remove("active");
+
+            document.body.style.overflow = "auto";
+        }
+
+
+        document.addEventListener(
+            "keydown",
+            function(event) {
+
+                if (event.key === "Escape") {
+
+                    closeLightbox();
+
+                }
+
+            }
+        );
+
+    </script>
+
+
+</body>
+
+</html>

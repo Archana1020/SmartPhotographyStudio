@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Photography Studio</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #111;
+            color: white;
+        }
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        nav {
+            width: 100%;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(17, 17, 17, 0.96);
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 10;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            color: #ffffff;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 28px;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #d6a84f;
+        }
+
+        .logout-button {
+            margin-left: 25px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            background: #d6a84f;
+            color: #111;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .logout-button:hover {
+            background: #ffffff;
+        }
+
+
+        /* =========================
+           HERO SECTION
+        ========================= */
+
+        .hero {
+            min-height: 100vh;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            text-align: center;
+
+            background:
+                linear-gradient(
+                    rgba(0, 0, 0, 0.63),
+                    rgba(0, 0, 0, 0.72)
+                ),
+                url("https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1800&q=85");
+
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .hero-content {
+            max-width: 850px;
+            padding: 30px;
+        }
+
+        .hero-small {
+            color: #d6a84f;
+            font-size: 14px;
+            letter-spacing: 5px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-size: 58px;
+            line-height: 1.1;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 span {
+            color: #d6a84f;
+        }
+
+        .hero p {
+            font-size: 19px;
+            line-height: 1.7;
+            color: #dddddd;
+            margin-bottom: 35px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 35px;
+            background: #d6a84f;
+            color: #111;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: white;
+            transform: translateY(-2px);
+        }
+
+
+        /* =========================
+           SERVICES
+        ========================= */
+
+        .services {
+            background: #ffffff;
+            color: #111;
+            padding: 90px 8%;
+            text-align: center;
+        }
+
+        .section-label {
+            color: #b08332;
+            font-size: 13px;
+            letter-spacing: 4px;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .services h2 {
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .services > p {
+            color: #666;
+            margin-bottom: 50px;
+            font-size: 16px;
+        }
+
+        .service-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .service {
+            padding: 38px 25px;
+            background: #f7f7f7;
+            border-radius: 12px;
+            border-bottom: 4px solid #d6a84f;
+            transition: 0.3s;
+        }
+
+        .service:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.10);
+        }
+
+        .service-icon {
+            font-size: 42px;
+            margin-bottom: 18px;
+        }
+
+        .service h3 {
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+
+        .service p {
+            color: #666;
+            line-height: 1.7;
+            font-size: 15px;
+        }
+
+        .service-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #b08332;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .service-link:hover {
+            color: #111;
+        }
+
+
+        /* =========================
+           CREATIVE STORIES GALLERY
+        ========================= */
+
+        .gallery {
+            background: #181818;
+            padding: 100px 7%;
+            color: white;
+        }
+
+        .gallery-header {
+            text-align: center;
+            max-width: 750px;
+            margin: 0 auto 55px;
+        }
+
+        .gallery-header .section-label {
+            color: #d6a84f;
+        }
+
+        .gallery-header h2 {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .gallery-header p {
+            color: #bbbbbb;
+            line-height: 1.7;
+            font-size: 16px;
+        }
+
+        .gallery-grid {
+            max-width: 1250px;
+            margin: auto;
+
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .gallery-card {
+            position: relative;
+            height: 390px;
+            overflow: hidden;
+            border-radius: 12px;
+            background: #222;
+        }
+
+        .gallery-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: 0.6s ease;
+        }
+
+        .gallery-card:hover img {
+            transform: scale(1.08);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+
+            padding: 35px 25px 25px;
+
+            background:
+                linear-gradient(
+                    transparent,
+                    rgba(0, 0, 0, 0.88)
+                );
+
+            transition: 0.4s;
+        }
+
+        .gallery-card:hover .gallery-overlay {
+            padding-bottom: 32px;
+        }
+
+        .gallery-category {
+            color: #d6a84f;
+            font-size: 12px;
+            letter-spacing: 3px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .gallery-overlay h3 {
+            font-size: 24px;
+            margin-bottom: 7px;
+        }
+
+        .gallery-overlay p {
+            color: #dddddd;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+
+        /* =========================
+           FEATURED GALLERY CARD
+        ========================= */
+
+        .gallery-card.large {
+            grid-column: span 2;
+        }
+
+
+        /* =========================
+           WHY CHOOSE US
+        ========================= */
+
+        .why {
+            padding: 90px 8%;
+            text-align: center;
+            background: #111820;
+        }
+
+        .why h2 {
+            font-size: 38px;
+            margin-bottom: 45px;
+        }
+
+        .why-container {
+            max-width: 1150px;
+            margin: auto;
+
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .why-box {
+            padding: 35px 25px;
+            border: 1px solid #3a424b;
+            border-radius: 12px;
+            transition: 0.3s;
+        }
+
+        .why-box:hover {
+            border-color: #d6a84f;
+            transform: translateY(-5px);
+        }
+
+        .why-icon {
+            font-size: 34px;
+            margin-bottom: 18px;
+        }
+
+        .why-box h3 {
+            margin-bottom: 12px;
+            color: white;
+        }
+
+        .why-box p {
+            color: #bbbbbb;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+
+        /* =========================
+           BOOKING SECTION
+        ========================= */
+
+        .booking {
+            padding: 95px 20px;
+            text-align: center;
+            background: white;
+            color: #111;
+        }
+
+        .booking .section-label {
+            margin-bottom: 12px;
+        }
+
+        .booking h2 {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .booking p {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            background: #0b0b0b;
+            color: #888;
+        }
+
+        footer strong {
+            color: #d6a84f;
+        }
+
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 900px) {
+
+            .hero h1 {
+                font-size: 45px;
+            }
+
+            .service-container,
+            .why-container {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .gallery-card.large {
+                grid-column: span 2;
+            }
+
+        }
+
+
+        @media (max-width: 650px) {
+
+            nav {
+                padding: 18px 20px;
+            }
+
+            .logo {
+                font-size: 18px;
+            }
+
+            .nav-links a {
+                margin-left: 10px;
+                font-size: 12px;
+            }
+
+            .logout-button {
+                margin-left: 8px;
+                padding: 8px 12px;
+                font-size: 11px;
+            }
+
+            .hero {
+                background-attachment: scroll;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .services,
+            .gallery,
+            .why {
+                padding: 70px 6%;
+            }
+
+            .services h2,
+            .gallery-header h2,
+            .why h2,
+            .booking h2 {
+                font-size: 30px;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-card.large {
+                grid-column: span 1;
+            }
+
+            .gallery-card {
+                height: 350px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         NAVBAR
+    ========================= -->
+
+    <nav>
+
+        <div class="logo">
+            SMART STUDIO
+        </div>
+
+
+        <div class="nav-links">
+
+            <a href="/">
+                Home
+            </a>
+
+            <a href="#services">
+                Services
+            </a>
+
+            <a href="#gallery">
+                Gallery
+            </a>
+
+            {% if user.is_authenticated %}
+
+                <a href="/accounts/dashboard/">
+                    Dashboard
+                </a>
+
+                <form
+                    method="POST"
+                    action="/accounts/logout/"
+                    style="display: inline;"
+                >
+
+                    {% csrf_token %}
+
+                    <button
+                        type="submit"
+                        class="logout-button"
+                    >
+                        Logout
+                    </button>
+
+                </form>
+
+            {% else %}
+
+                <a href="/accounts/login/">
+                    Login
+                </a>
+
+                <a href="/accounts/register/">
+                    Register
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </nav>
+
+
+
+    <!-- =========================
+         HERO
+    ========================= -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <div class="hero-small">
+                SMART PHOTOGRAPHY STUDIO
+            </div>
+
+            <h1>
+                Capture Your
+                <span>Beautiful Moments</span>
+            </h1>
+
+            <p>
+                Professional photography for weddings,
+                birthdays, portraits and unforgettable
+                moments that deserve to be remembered.
+            </p>
+
+            <a
+                href="/studio-booking/book/"
+                class="btn"
+            >
+                BOOK YOUR SESSION
+            </a>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         SERVICES
+    ========================= -->
+
+    <section
+        class="services"
+        id="services"
+    >
+
+        <div class="section-label">
+            WHAT WE DO
+        </div>
+
+        <h2>
+            Our Photography Services
+        </h2>
+
+        <p>
+            Professional photography for every special occasion.
+        </p>
+
+
+        <div class="service-container">
+
+
+            <!-- WEDDING -->
+
+            <div class="service">
+
+                <div class="service-icon">
+                    💍
+                </div>
+
+                <h3>
+                    Wedding Photography
+                </h3>
+
+                <p>
+                    Capture every beautiful moment of your
+                    special day with elegant and professional
+                    wedding photography.
+                </p>
+
+                <a
+                    href="/studio-booking/book/"
+                    class="service-link"
+                >
+                    BOOK WEDDING SESSION →
+                </a>
+
+            </div>
+
+
+            <!-- BIRTHDAY -->
+
+            <div class="service">
+
+                <div class="service-icon">
+                    🎉
+                </div>
+
+                <h3>
+                    Birthday Photography
+                </h3>
+
+                <p>
+                    Preserve your birthday celebrations with
+                    creative, colourful and memorable photographs.
+                </p>
+
+                <a
+                    href="/studio-booking/book/"
+                    class="service-link"
+                >
+                    BOOK BIRTHDAY SESSION →
+                </a>
+
+            </div>
+
+
+            <!-- PORTRAIT -->
+
+            <div class="service">
+
+                <div class="service-icon">
+                    📸
+                </div>
+
+                <h3>
+                    Portrait Photography
+                </h3>
+
+                <p>
+                    Elegant portraits with professional lighting,
+                    creative composition and beautiful styling.
+                </p>
+
+                <a
+                    href="/studio-booking/book/"
+                    class="service-link"
+                >
+                    BOOK PORTRAIT SESSION →
+                </a>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         CREATIVE STORIES GALLERY
+    ========================= -->
+
+    <section
+        class="gallery"
+        id="gallery"
+    >
+
+        <div class="gallery-header">
+
+            <div class="section-label">
+                OUR STORIES
+            </div>
+
+            <h2>
+                Every Photograph Tells a Story
+            </h2>
+
+            <p>
+                Explore a collection of moments captured
+                through different styles, locations and emotions.
+            </p>
+
+        </div>
+
+
+        <div class="gallery-grid">
+
+
+            <!-- CINEMATIC WEDDING -->
+
+            <div class="gallery-card large">
+
+                <img
+                    src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=85"
+                    alt="Cinematic wedding photography"
+                >
+
+                <div class="gallery-overlay">
+
+                    <div class="gallery-category">
+                        WEDDING STORY
+                    </div>
+
+                    <h3>
+                        Cinematic Wedding
+                    </h3>
+
+                    <p>
+                        Moments filled with love,
+                        emotion and unforgettable memories.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- PRE WEDDING -->
+
+            <div class="gallery-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=900&q=85"
+                    alt="Pre wedding photography"
+                >
+
+                <div class="gallery-overlay">
+
+                    <div class="gallery-category">
+                        LOVE STORY
+                    </div>
+
+                    <h3>
+                        Pre-Wedding
+                    </h3>
+
+                    <p>
+                        Natural moments between two people in love.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- CELEBRATION -->
+
+            <div class="gallery-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=900&q=85"
+                    alt="Celebration photography"
+                >
+
+                <div class="gallery-overlay">
+
+                    <div class="gallery-category">
+                        CELEBRATIONS
+                    </div>
+
+                    <h3>
+                        Candid Celebration
+                    </h3>
+
+                    <p>
+                        Colourful celebrations and genuine smiles.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- FAMILY -->
+
+            <div class="gallery-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=900&q=85"
+                    alt="Family photography"
+                >
+
+                <div class="gallery-overlay">
+
+                    <div class="gallery-category">
+                        FAMILY
+                    </div>
+
+                    <h3>
+                        Family Moments
+                    </h3>
+
+                    <p>
+                        Simple moments that become lifelong memories.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- EDITORIAL -->
+
+            <div class="gallery-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=85"
+                    alt="Editorial photography"
+                >
+
+                <div class="gallery-overlay">
+
+                    <div class="gallery-category">
+                        CREATIVE PORTRAITS
+                    </div>
+
+                    <h3>
+                        Editorial Style
+                    </h3>
+
+                    <p>
+                        Modern portraits with creative lighting and styling.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- GOLDEN HOUR -->
+
+            <div class="gallery-card large">
+
+                <img
+                    src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=1400&q=85"
+                    alt="Golden hour photography"
+                >
+
+                <div class="gallery-overlay">
+
+                    <div class="gallery-category">
+                        OUTDOOR STORY
+                    </div>
+
+                    <h3>
+                        Golden Hour
+                    </h3>
+
+                    <p>
+                        Beautiful natural light creating warm,
+                        emotional and timeless photographs.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         WHY CHOOSE US
+    ========================= -->
+
+    <section class="why">
+
+        <div class="section-label">
+            WHY SMART STUDIO
+        </div>
+
+        <h2>
+            Why Choose Us?
+        </h2>
+
+
+        <div class="why-container">
+
+
+            <div class="why-box">
+
+                <div class="why-icon">
+                    📷
+                </div>
+
+                <h3>
+                    Professional Quality
+                </h3>
+
+                <p>
+                    High-quality photography using professional
+                    equipment, lighting and creative techniques.
+                </p>
+
+            </div>
+
+
+            <div class="why-box">
+
+                <div class="why-icon">
+                    ✨
+                </div>
+
+                <h3>
+                    Creative Photography
+                </h3>
+
+                <p>
+                    We create unique photographs that make
+                    your memories personal and special.
+                </p>
+
+            </div>
+
+
+            <div class="why-box">
+
+                <div class="why-icon">
+                    📅
+                </div>
+
+                <h3>
+                    Easy Online Booking
+                </h3>
+
+                <p>
+                    Book your photography session easily through
+                    our online booking management system.
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         BOOKING
+    ========================= -->
+
+    <section
+        class="booking"
+        id="contact"
+    >
+
+        <div class="section-label">
+            LET'S CREATE MEMORIES
+        </div>
+
+        <h2>
+            Ready to Capture Your Moments?
+        </h2>
+
+        <p>
+            Book your photography session with
+            Smart Photography Studio.
+        </p>
+
+        <a
+            href="/studio-booking/book/"
+            class="btn"
+        >
+            BOOK NOW
+        </a>
+
+    </section>
+
+
+
+    <!-- =========================
+         FOOTER
+    ========================= -->
+
+    <footer>
+
+        <p>
+            © 2026
+            <strong>Smart Photography Studio</strong>.
+            All Rights Reserved.
+        </p>
+
+    </footer>
+
+
+</body>
+
+</html>

@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Customer Management - Smart Studio</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f5f6f8;
+            color: #222;
+        }
+
+        /* =========================
+           SIDEBAR
+        ========================= */
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 250px;
+            height: 100vh;
+            background: #111820;
+            color: white;
+            padding: 28px 18px;
+        }
+
+        .brand {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .brand h1 {
+            font-size: 23px;
+            letter-spacing: 3px;
+            color: #d6a84f;
+        }
+
+        .brand p {
+            font-size: 11px;
+            color: #aab0b7;
+            margin-top: 7px;
+            letter-spacing: 1px;
+        }
+
+        .menu-title {
+            font-size: 11px;
+            color: #777f89;
+            letter-spacing: 1.5px;
+            margin: 22px 12px 10px;
+        }
+
+        .sidebar a {
+            display: block;
+            text-decoration: none;
+            color: #d6d9dd;
+            padding: 13px 14px;
+            margin-bottom: 5px;
+            border-radius: 7px;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .sidebar a:hover {
+            background: #202a34;
+            color: #d6a84f;
+        }
+
+        .sidebar a.active {
+            background: #d6a84f;
+            color: #111820;
+            font-weight: bold;
+        }
+
+        /* =========================
+           LOGOUT
+        ========================= */
+
+        .logout-area {
+            position: absolute;
+            bottom: 25px;
+            left: 18px;
+            right: 18px;
+        }
+
+        .logout-button {
+            width: 100%;
+            border: 1px solid #39434d;
+            background: transparent;
+            color: #d6d9dd;
+            padding: 11px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .logout-button:hover {
+            background: #202a34;
+            color: #d6a84f;
+        }
+
+        /* =========================
+           MAIN
+        ========================= */
+
+        .main {
+            margin-left: 250px;
+            padding: 35px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .topbar h2 {
+            font-size: 28px;
+            color: #111820;
+        }
+
+        .topbar p {
+            margin-top: 6px;
+            color: #777;
+            font-size: 14px;
+        }
+
+        .admin-info {
+            background: white;
+            padding: 11px 16px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            font-size: 13px;
+        }
+
+        .admin-info strong {
+            color: #111820;
+        }
+
+        /* =========================
+           STAT CARDS
+        ========================= */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            border-left: 4px solid #d6a84f;
+        }
+
+        .stat-card h4 {
+            font-size: 12px;
+            color: #777;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            margin-bottom: 10px;
+        }
+
+        .stat-card h3 {
+            font-size: 28px;
+            color: #111820;
+        }
+
+        /* =========================
+           CUSTOMER SECTION
+        ========================= */
+
+        .customer-container {
+            background: white;
+            border-radius: 13px;
+            padding: 25px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.05);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+        }
+
+        .section-header h3 {
+            font-size: 20px;
+            color: #111820;
+        }
+
+        .section-header span {
+            color: #777;
+            font-size: 13px;
+        }
+
+        /* =========================
+           TABLE
+        ========================= */
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 800px;
+        }
+
+        thead {
+            background: #f4f5f7;
+        }
+
+        th {
+            text-align: left;
+            padding: 14px 12px;
+            font-size: 12px;
+            color: #555;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 16px 12px;
+            border-bottom: 1px solid #eee;
+            font-size: 13px;
+            vertical-align: middle;
+        }
+
+        tbody tr:hover {
+            background: #fafafa;
+        }
+
+        /* =========================
+           CUSTOMER NAME
+        ========================= */
+
+        .customer-name {
+            font-weight: bold;
+            color: #222;
+        }
+
+        .customer-email {
+            color: #777;
+            margin-top: 4px;
+            font-size: 12px;
+        }
+
+        /* =========================
+           NUMBER BADGES
+        ========================= */
+
+        .count-badge {
+            display: inline-block;
+            min-width: 35px;
+            padding: 6px 10px;
+            text-align: center;
+            background: #f3f4f6;
+            color: #222;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        /* =========================
+           EMPTY STATE
+        ========================= */
+
+        .empty {
+            text-align: center;
+            padding: 55px 20px;
+            color: #777;
+        }
+
+        .empty h3 {
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .empty p {
+            font-size: 14px;
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 900px) {
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+        @media (max-width: 700px) {
+
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+
+            .logout-area {
+                position: relative;
+                left: auto;
+                right: auto;
+                bottom: auto;
+                margin-top: 20px;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 20px;
+            }
+
+            .topbar {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         SIDEBAR
+    ========================= -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <h1>SMART STUDIO</h1>
+
+            <p>
+                PHOTOGRAPHY MANAGEMENT
+            </p>
+
+        </div>
+
+
+        <div class="menu-title">
+            MAIN
+        </div>
+
+
+        <a href="/accounts/admin-dashboard/">
+            Dashboard
+        </a>
+
+
+        <a href="/accounts/booking-management/">
+            Bookings
+        </a>
+
+
+        <a href="/accounts/customer-management/" class="active">
+            Customers
+        </a>
+
+
+        <a href="/accounts/album-management/">
+            Albums
+        </a>
+<a href="{% url 'photo_management' %}">
+    <span class="menu-icon">▧</span>
+    Photos
+</a>
+        </a>
+
+
+        <div class="menu-title">
+            SYSTEM
+        </div>
+
+
+        <a href="/admin/">
+            Django Admin
+        </a>
+
+
+        <a href="/">
+            View Website
+        </a>
+
+
+        <div class="logout-area">
+
+            <form method="POST" action="/accounts/logout/">
+
+                {% csrf_token %}
+
+                <button
+                    type="submit"
+                    class="logout-button"
+                >
+                    Logout
+                </button>
+
+            </form>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =========================
+         MAIN CONTENT
+    ========================= -->
+
+    <main class="main">
+
+
+        <!-- TOP BAR -->
+
+        <div class="topbar">
+
+            <div>
+
+                <h2>
+                    Customer Management
+                </h2>
+
+                <p>
+                    View and manage photography studio customers.
+                </p>
+
+            </div>
+
+
+            <div class="admin-info">
+
+                Logged in as:
+
+                <strong>
+                    {{ request.user.username }}
+                </strong>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =========================
+             STATISTICS
+        ========================= -->
+
+        <section class="stats">
+
+
+            <div class="stat-card">
+
+                <h4>
+                    Total Customers
+                </h4>
+
+                <h3>
+                    {{ total_customers }}
+                </h3>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <h4>
+                    Customer Bookings
+                </h4>
+
+                <h3>
+                    {{ total_customer_bookings }}
+                </h3>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <h4>
+                    Customer Albums
+                </h4>
+
+                <h3>
+                    {{ total_customer_albums }}
+                </h3>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =========================
+             CUSTOMER TABLE
+        ========================= -->
+
+        <section class="customer-container">
+
+
+            <div class="section-header">
+
+                <h3>
+                    All Customers
+                </h3>
+
+                <span>
+                    {{ total_customers }}
+                    customer{{ total_customers|pluralize }}
+                </span>
+
+            </div>
+
+
+            {% if customer_data %}
+
+
+            <div class="table-wrapper">
+
+
+                <table>
+
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Customer
+                            </th>
+
+                            <th>
+                                Bookings
+                            </th>
+
+                            <th>
+                                Albums
+                            </th>
+
+                            <th>
+                                Account Status
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+
+                        {% for item in customer_data %}
+
+
+                        <tr>
+
+
+                            <!-- CUSTOMER -->
+
+                            <td>
+
+                                <div class="customer-name">
+
+                                  <a href="{% url 'customer_detail' item.customer.id %}">
+    {{ item.customer.username }}
+</a>
+
+                                </div>
+
+
+                                <div class="customer-email">
+
+                                    {% if item.customer.email %}
+
+                                        {{ item.customer.email }}
+
+                                    {% else %}
+
+                                        No email provided
+
+                                    {% endif %}
+
+                                </div>
+
+                            </td>
+
+
+                            <!-- BOOKINGS -->
+
+                            <td>
+
+                                <span class="count-badge">
+
+                                    {{ item.booking_count }}
+
+                                </span>
+
+                            </td>
+
+
+                            <!-- ALBUMS -->
+
+                            <td>
+
+                                <span class="count-badge">
+
+                                    {{ item.album_count }}
+
+                                </span>
+
+                            </td>
+
+
+                            <!-- STATUS -->
+
+                            <td>
+
+                                {% if item.customer.is_active %}
+
+                                    <span
+                                        style="
+                                            color:#16803c;
+                                            font-weight:bold;
+                                        "
+                                    >
+                                        ● Active
+                                    </span>
+
+                                {% else %}
+
+                                    <span
+                                        style="
+                                            color:#b42318;
+                                            font-weight:bold;
+                                        "
+                                    >
+                                        ● Inactive
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                        </tr>
+
+
+                        {% endfor %}
+
+
+                    </tbody>
+
+
+                </table>
+
+
+            </div>
+
+
+            {% else %}
+
+
+            <div class="empty">
+
+                <h3>
+                    No customers found
+                </h3>
+
+                <p>
+                    Registered customers will appear here.
+                </p>
+
+            </div>
+
+
+            {% endif %}
+
+
+        </section>
+
+
+    </main>
+
+
+</body>
+
+</html>

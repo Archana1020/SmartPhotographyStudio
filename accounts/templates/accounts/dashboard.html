@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+```
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Dashboard | Smart Studio</title>
+
+<style>
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        font-family: "Segoe UI", Arial, sans-serif;
+        background: #f4f5f7;
+        color: #17202a;
+    }
+
+    /* =========================
+       SIDEBAR
+    ========================= */
+
+    .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 250px;
+        height: 100vh;
+        background: #111820;
+        color: white;
+        padding: 30px 18px;
+        display: flex;
+        flex-direction: column;
+        z-index: 100;
+    }
+
+    .brand {
+        padding: 0 8px 30px;
+        border-bottom: 1px solid #29323b;
+        margin-bottom: 24px;
+    }
+
+    .brand h1 {
+        color: #d6a84f;
+        font-size: 22px;
+        letter-spacing: 3px;
+        font-weight: 700;
+    }
+
+    .brand p {
+        color: #87919b;
+        font-size: 10px;
+        letter-spacing: 2px;
+        margin-top: 7px;
+    }
+
+    .menu-label {
+        color: #68737e;
+        font-size: 10px;
+        letter-spacing: 1.8px;
+        font-weight: 600;
+        margin: 0 12px 10px;
+    }
+
+    .sidebar a {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+        color: #cbd1d6;
+        padding: 13px 14px;
+        margin-bottom: 4px;
+        border-radius: 8px;
+        font-size: 14px;
+        transition: 0.2s ease;
+    }
+
+    .sidebar a:hover {
+        background: #1d2731;
+        color: #ffffff;
+    }
+
+    .sidebar a.active {
+        background: #d6a84f;
+        color: #111820;
+        font-weight: 600;
+    }
+
+    .nav-icon {
+        width: 20px;
+        text-align: center;
+        font-size: 14px;
+        opacity: 0.9;
+    }
+
+    .other-menu {
+        margin-top: 20px;
+    }
+
+    .logout-area {
+        margin-top: auto;
+        padding-top: 20px;
+        border-top: 1px solid #29323b;
+    }
+
+    .logout-button {
+        width: 100%;
+        padding: 11px;
+        background: transparent;
+        border: 1px solid #3a4651;
+        border-radius: 8px;
+        color: #cbd1d6;
+        cursor: pointer;
+        font-size: 13px;
+        transition: 0.2s ease;
+    }
+
+    .logout-button:hover {
+        border-color: #d6a84f;
+        color: #d6a84f;
+    }
+
+    /* =========================
+       MAIN CONTENT
+    ========================= */
+
+    .main {
+        margin-left: 250px;
+        min-height: 100vh;
+        padding: 34px 40px;
+    }
+
+    /* =========================
+       HEADER
+    ========================= */
+
+    .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 25px;
+        margin-bottom: 32px;
+    }
+
+    .breadcrumb {
+        color: #8a929a;
+        font-size: 12px;
+        margin-bottom: 8px;
+    }
+
+    .header h2 {
+        font-size: 30px;
+        font-weight: 650;
+        color: #111820;
+    }
+
+    .header-description {
+        margin-top: 7px;
+        color: #737b83;
+        font-size: 14px;
+    }
+
+    /* =========================
+       INTRO PANEL
+    ========================= */
+
+    .intro {
+        background: #111820;
+        border-radius: 16px;
+        padding: 30px 32px;
+        color: white;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 30px;
+        margin-bottom: 28px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .intro::after {
+        content: "";
+        position: absolute;
+        width: 220px;
+        height: 220px;
+        border: 1px solid rgba(214, 168, 79, 0.25);
+        border-radius: 50%;
+        right: -90px;
+        top: -90px;
+    }
+
+    .intro-content {
+        position: relative;
+        z-index: 2;
+    }
+
+    .intro-label {
+        color: #d6a84f;
+        font-size: 11px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 9px;
+    }
+
+    .intro h3 {
+        font-size: 24px;
+        margin-bottom: 8px;
+    }
+
+    .intro p {
+        color: #b9c0c6;
+        font-size: 14px;
+        line-height: 1.6;
+        max-width: 650px;
+    }
+
+    .intro-button {
+        position: relative;
+        z-index: 2;
+        text-decoration: none;
+        background: #d6a84f;
+        color: #111820;
+        padding: 12px 20px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .intro-button:hover {
+        background: #e2b965;
+    }
+
+    /* =========================
+       SUMMARY
+    ========================= */
+
+    .section-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+    }
+
+    .section-heading h3 {
+        font-size: 18px;
+        color: #17202a;
+    }
+
+    .section-heading span {
+        color: #9199a1;
+        font-size: 12px;
+    }
+
+    .summary-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+        margin-bottom: 32px;
+    }
+
+    .summary-card {
+        background: #ffffff;
+        border-radius: 12px;
+        padding: 21px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.045);
+        border: 1px solid #eceef0;
+    }
+
+    .summary-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 17px;
+    }
+
+    .summary-title {
+        color: #7d858d;
+        font-size: 12px;
+    }
+
+    .summary-icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 9px;
+        background: #f7f0df;
+        color: #b98a2f;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+    }
+
+    .summary-number {
+        color: #111820;
+        font-size: 25px;
+        font-weight: 700;
+    }
+
+    .summary-note {
+        color: #9199a1;
+        font-size: 11px;
+        margin-top: 5px;
+    }
+
+    /* =========================
+       QUICK ACCESS
+    ========================= */
+
+    .services-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+        margin-bottom: 28px;
+    }
+
+    .service-card {
+        background: #ffffff;
+        border: 1px solid #e9ebed;
+        border-radius: 12px;
+        padding: 23px;
+        text-decoration: none;
+        color: inherit;
+        display: flex;
+        align-items: center;
+        gap: 17px;
+        transition: 0.2s ease;
+    }
+
+    .service-card:hover {
+        transform: translateY(-3px);
+        border-color: #d6a84f;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.07);
+    }
+
+    .service-icon {
+        width: 45px;
+        height: 45px;
+        border-radius: 10px;
+        background: #f6f0e2;
+        color: #b58a38;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 17px;
+        flex-shrink: 0;
+    }
+
+    .service-content h4 {
+        color: #17202a;
+        font-size: 15px;
+        margin-bottom: 5px;
+    }
+
+    .service-content p {
+        color: #7d858d;
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    .service-arrow {
+        margin-left: auto;
+        color: #a4abb1;
+        font-size: 16px;
+    }
+
+    /* =========================
+       BOTTOM PANELS
+    ========================= */
+
+    .bottom-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+    }
+
+    .panel {
+        background: #ffffff;
+        border: 1px solid #e9ebed;
+        border-radius: 12px;
+        padding: 23px;
+    }
+
+    .panel h3 {
+        font-size: 16px;
+        color: #17202a;
+        margin-bottom: 7px;
+    }
+
+    .panel p {
+        color: #7d858d;
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    .panel-link {
+        display: inline-block;
+        margin-top: 17px;
+        color: #a57b28;
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .panel-link:hover {
+        color: #111820;
+    }
+
+    /* =========================
+       RESPONSIVE
+    ========================= */
+
+    @media (max-width: 1050px) {
+
+        .summary-grid {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .services-grid {
+            grid-template-columns: 1fr;
+        }
+
+    }
+
+    @media (max-width: 800px) {
+
+        .sidebar {
+            position: relative;
+            width: 100%;
+            height: auto;
+        }
+
+        .main {
+            margin-left: 0;
+            padding: 25px 20px;
+        }
+
+        .header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .intro {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .summary-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .bottom-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .logout-area {
+            margin-top: 20px;
+        }
+
+    }
+
+</style>
+```
+
+</head>
+
+<body>
+
+```
+<!-- =========================
+     SIDEBAR
+========================= -->
+
+<aside class="sidebar">
+
+    <div class="brand">
+
+        <h1>SMART STUDIO</h1>
+
+        <p>PHOTOGRAPHY STUDIO</p>
+
+    </div>
+
+
+    <div class="menu-label">
+        MAIN MENU
+    </div>
+
+
+    <a href="/accounts/dashboard/" class="active">
+
+        <span class="nav-icon">▦</span>
+
+        Dashboard
+
+    </a>
+
+
+    <a href="/studio-booking/book/">
+
+        <span class="nav-icon">＋</span>
+
+        Book a Session
+
+    </a>
+
+
+    <a href="/accounts/my-bookings/">
+
+        <span class="nav-icon">▣</span>
+
+        My Bookings
+
+    </a>
+
+
+    <a href="/accounts/my-albums/">
+
+        <span class="nav-icon">▤</span>
+
+        My Albums
+
+    </a>
+
+
+    <a href="/accounts/my-photos/">
+
+        <span class="nav-icon">▧</span>
+
+        My Photos
+
+    </a>
+
+
+    <a href="/accounts/notifications/">
+
+        <span class="nav-icon">◉</span>
+
+        Notifications
+
+    </a>
+
+
+    <a href="/accounts/profile/">
+
+        <span class="nav-icon">○</span>
+
+        My Profile
+
+    </a>
+
+
+    <div class="other-menu">
+
+        <div class="menu-label">
+            STUDIO
+        </div>
+
+        <a href="/">
+
+            <span class="nav-icon">⌂</span>
+
+            View Website
+
+        </a>
+
+    </div>
+
+
+    <div class="logout-area">
+
+        <form method="POST" action="/accounts/logout/">
+
+            {% csrf_token %}
+
+            <button
+                type="submit"
+                class="logout-button"
+            >
+                Sign Out
+            </button>
+
+        </form>
+
+    </div>
+
+</aside>
+
+
+<!-- =========================
+     MAIN CONTENT
+========================= -->
+
+<main class="main">
+
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+        <div>
+
+            <div class="breadcrumb">
+                Dashboard
+            </div>
+
+            <h2>
+                Dashboard
+            </h2>
+
+            <p class="header-description">
+                Manage your sessions, bookings and memories.
+            </p>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================
+         WELCOME
+    ========================= -->
+
+    <section class="intro">
+
+        <div class="intro-content">
+
+            <div class="intro-label">
+                SMART STUDIO
+            </div>
+
+            <h3>
+                Welcome back
+            </h3>
+
+            <p>
+                Everything you need for your photography experience,
+                organised in one place.
+            </p>
+
+        </div>
+
+
+        <a
+            href="/studio-booking/book/"
+            class="intro-button"
+        >
+            Book a Session
+        </a>
+
+    </section>
+
+
+    <!-- =========================
+         ACTIVITY
+    ========================= -->
+
+    <div class="section-heading">
+
+        <h3>
+            Your Activity
+        </h3>
+
+        <span>
+            Overview
+        </span>
+
+    </div>
+
+
+    <section class="summary-grid">
+
+
+        <div class="summary-card">
+
+            <div class="summary-top">
+
+                <span class="summary-title">
+                    BOOKINGS
+                </span>
+
+                <div class="summary-icon">
+                    B
+                </div>
+
+            </div>
+
+            <div class="summary-number">
+                {{ request.user.studio_bookings.count }}
+            </div>
+
+            <div class="summary-note">
+                Total bookings
+            </div>
+
+        </div>
+
+
+        <div class="summary-card">
+
+            <div class="summary-top">
+
+                <span class="summary-title">
+                    ALBUMS
+                </span>
+
+                <div class="summary-icon">
+                    A
+                </div>
+
+            </div>
+
+            <div class="summary-number">
+                {{ request.user.albums.count }}
+            </div>
+
+            <div class="summary-note">
+                Available albums
+            </div>
+
+        </div>
+
+
+        <div class="summary-card">
+
+            <div class="summary-top">
+
+                <span class="summary-title">
+                    STATUS
+                </span>
+
+                <div class="summary-icon">
+                    ✓
+                </div>
+
+            </div>
+
+            <div class="summary-number">
+                Active
+            </div>
+
+            <div class="summary-note">
+                Account status
+            </div>
+
+        </div>
+
+
+    </section>
+
+
+    <!-- =========================
+         QUICK ACCESS
+    ========================= -->
+
+    <div class="section-heading">
+
+        <h3>
+            Quick Access
+        </h3>
+
+        <span>
+            Explore
+        </span>
+
+    </div>
+
+
+    <section class="services-grid">
+
+
+        <a
+            href="/studio-booking/book/"
+            class="service-card"
+        >
+
+            <div class="service-icon">
+                +
+            </div>
+
+            <div class="service-content">
+
+                <h4>
+                    Book a Session
+                </h4>
+
+                <p>
+                    Schedule your next photography session.
+                </p>
+
+            </div>
+
+            <div class="service-arrow">
+                →
+            </div>
+
+        </a>
+
+
+        <a
+            href="/accounts/my-bookings/"
+            class="service-card"
+        >
+
+            <div class="service-icon">
+                B
+            </div>
+
+            <div class="service-content">
+
+                <h4>
+                    My Bookings
+                </h4>
+
+                <p>
+                    View dates, services and booking status.
+                </p>
+
+            </div>
+
+            <div class="service-arrow">
+                →
+            </div>
+
+        </a>
+
+
+        <a
+            href="/accounts/my-albums/"
+            class="service-card"
+        >
+
+            <div class="service-icon">
+                A
+            </div>
+
+            <div class="service-content">
+
+                <h4>
+                    My Albums
+                </h4>
+
+                <p>
+                    Access your albums and memories.
+                </p>
+
+            </div>
+
+            <div class="service-arrow">
+                →
+            </div>
+
+        </a>
+
+
+        <a
+            href="/accounts/my-photos/"
+            class="service-card"
+        >
+
+            <div class="service-icon">
+                P
+            </div>
+
+            <div class="service-content">
+
+                <h4>
+                    My Photos
+                </h4>
+
+                <p>
+                    View and explore your photos.
+                </p>
+
+            </div>
+
+            <div class="service-arrow">
+                →
+            </div>
+
+        </a>
+
+
+    </section>
+
+
+    <!-- =========================
+         INFORMATION
+    ========================= -->
+
+    <section class="bottom-grid">
+
+
+        <div class="panel">
+
+            <h3>
+                Notifications
+            </h3>
+
+            <p>
+                Stay updated about booking confirmations,
+                completed sessions and studio updates.
+            </p>
+
+            <a
+                href="/accounts/notifications/"
+                class="panel-link"
+            >
+                View Notifications →
+            </a>
+
+        </div>
+
+
+        <div class="panel">
+
+            <h3>
+                Profile
+            </h3>
+
+            <p>
+                Keep your personal information and account
+                details up to date.
+            </p>
+
+            <a
+                href="/accounts/profile/"
+                class="panel-link"
+            >
+                Manage Profile →
+            </a>
+
+        </div>
+
+
+    </section>
+
+
+</main>
+```
+
+</body>
+
+</html>

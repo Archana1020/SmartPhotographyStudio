@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+```
+<title>My Bookings | Smart Studio</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+        background: #f5f6f8;
+        color: #222;
+    }
+
+    .layout {
+        display: flex;
+        min-height: 100vh;
+    }
+
+    /* SIDEBAR */
+
+    .sidebar {
+        width: 250px;
+        background: #111820;
+        color: white;
+        padding: 25px 18px;
+        position: fixed;
+        left: 0;
+        top: 0;
+        bottom: 0;
+    }
+
+    .logo {
+        padding: 10px 12px 30px;
+        border-bottom: 1px solid #303943;
+    }
+
+    .logo h2 {
+        color: #d6a84f;
+        font-size: 21px;
+        letter-spacing: 1px;
+    }
+
+    .logo p {
+        color: #9da5ad;
+        font-size: 11px;
+        margin-top: 5px;
+        letter-spacing: 1px;
+    }
+
+    .menu-title {
+        color: #7f8993;
+        font-size: 11px;
+        margin: 28px 12px 10px;
+        letter-spacing: 1px;
+    }
+
+    .menu a {
+        display: block;
+        text-decoration: none;
+        color: #c8ced4;
+        padding: 13px 12px;
+        margin-bottom: 5px;
+        border-radius: 7px;
+        font-size: 14px;
+    }
+
+    .menu a:hover {
+        background: #1e2730;
+        color: white;
+    }
+
+    .menu a.active {
+        background: #d6a84f;
+        color: #111820;
+        font-weight: bold;
+    }
+
+    /* MAIN */
+
+    .main {
+        margin-left: 250px;
+        width: calc(100% - 250px);
+        min-height: 100vh;
+    }
+
+    .topbar {
+        height: 75px;
+        background: white;
+        border-bottom: 1px solid #e3e6e9;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 35px;
+    }
+
+    .topbar h1 {
+        font-size: 23px;
+        color: #18212a;
+    }
+
+    .topbar span {
+        color: #8a929a;
+        font-size: 13px;
+    }
+
+    .content {
+        padding: 35px;
+    }
+
+    /* SUMMARY */
+
+    .summary {
+        background: white;
+        border-radius: 12px;
+        padding: 25px;
+        border: 1px solid #e5e7ea;
+        margin-bottom: 25px;
+    }
+
+    .summary h2 {
+        font-size: 20px;
+        color: #18212a;
+        margin-bottom: 8px;
+    }
+
+    .summary p {
+        color: #7b838b;
+        font-size: 14px;
+    }
+
+    .count {
+        margin-top: 20px;
+        display: inline-block;
+        background: #f8f1df;
+        color: #9b762d;
+        padding: 10px 18px;
+        border-radius: 7px;
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    /* TABLE */
+
+    .booking-box {
+        background: white;
+        border: 1px solid #e5e7ea;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    .booking-header {
+        padding: 22px 25px;
+        border-bottom: 1px solid #e5e7ea;
+    }
+
+    .booking-header h2 {
+        font-size: 18px;
+        color: #18212a;
+    }
+
+    .table-wrapper {
+        overflow-x: auto;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 750px;
+    }
+
+    th {
+        text-align: left;
+        background: #fafafa;
+        color: #777f87;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: .5px;
+        padding: 15px 20px;
+        border-bottom: 1px solid #e5e7ea;
+    }
+
+    td {
+        padding: 17px 20px;
+        border-bottom: 1px solid #eeeeee;
+        font-size: 14px;
+        color: #333;
+    }
+
+    tr:last-child td {
+        border-bottom: none;
+    }
+
+    tr:hover td {
+        background: #fcfcfc;
+    }
+
+    .service {
+        font-weight: bold;
+        color: #202830;
+    }
+
+    .status {
+        display: inline-block;
+        padding: 6px 11px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: bold;
+    }
+
+    .pending {
+        background: #fff3cd;
+        color: #856404;
+    }
+
+    .confirmed {
+        background: #d1e7dd;
+        color: #0f5132;
+    }
+
+    .completed {
+        background: #dbeafe;
+        color: #1e40af;
+    }
+
+    .cancelled {
+        background: #f8d7da;
+        color: #842029;
+    }
+
+    /* EMPTY */
+
+    .empty {
+        text-align: center;
+        padding: 60px 25px;
+    }
+
+    .empty h3 {
+        color: #303840;
+        font-size: 20px;
+        margin-bottom: 8px;
+    }
+
+    .empty p {
+        color: #8a929a;
+        font-size: 14px;
+        margin-bottom: 22px;
+    }
+
+    .button {
+        display: inline-block;
+        text-decoration: none;
+        background: #d6a84f;
+        color: #111820;
+        padding: 11px 20px;
+        border-radius: 7px;
+        font-size: 14px;
+        font-weight: bold;
+    }
+
+    .button:hover {
+        background: #c5963f;
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 800px) {
+
+        .sidebar {
+            width: 210px;
+        }
+
+        .main {
+            margin-left: 210px;
+            width: calc(100% - 210px);
+        }
+
+        .topbar {
+            padding: 0 20px;
+        }
+
+        .content {
+            padding: 20px;
+        }
+    }
+
+    @media (max-width: 600px) {
+
+        .sidebar {
+            display: none;
+        }
+
+        .main {
+            margin-left: 0;
+            width: 100%;
+        }
+
+        .topbar {
+            height: 65px;
+            padding: 0 18px;
+        }
+
+        .topbar h1 {
+            font-size: 20px;
+        }
+
+        .content {
+            padding: 15px;
+        }
+    }
+</style>
+```
+
+</head>
+
+<body>
+
+<div class="layout">
+
+```
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <div class="logo">
+        <h2>SMART STUDIO</h2>
+        <p>PHOTOGRAPHY MANAGEMENT</p>
+    </div>
+
+    <div class="menu-title">
+        MAIN MENU
+    </div>
+
+    <div class="menu">
+
+        <a href="{% url 'dashboard' %}">
+            Dashboard
+        </a>
+
+        <a href="{% url 'create_booking' %}">
+            Book a Session
+        </a>
+
+        <a href="{% url 'my_bookings' %}" class="active">
+            My Bookings
+        </a>
+
+        <a href="{% url 'my_albums' %}">
+            My Albums
+        </a>
+
+        <a href="{% url 'my_photos' %}">
+            My Photos
+        </a>
+
+        <a href="{% url 'notifications' %}">
+            Notifications
+        </a>
+
+        <a href="{% url 'profile' %}">
+            Profile
+        </a>
+
+        <a href="{% url 'home' %}">
+            View Website
+        </a>
+
+    </div>
+
+</aside>
+
+
+<!-- MAIN CONTENT -->
+
+<main class="main">
+
+    <div class="topbar">
+
+        <h1>My Bookings</h1>
+
+        <span>
+            Smart Studio
+        </span>
+
+    </div>
+
+
+    <div class="content">
+
+        <!-- SUMMARY -->
+
+        <div class="summary">
+
+            <h2>Your Bookings</h2>
+
+            <p>
+                View and track all your photography sessions in one place.
+            </p>
+
+            <div class="count">
+                Total Bookings: {{ bookings|length }}
+            </div>
+
+        </div>
+
+
+        <!-- BOOKINGS -->
+
+        <div class="booking-box">
+
+            <div class="booking-header">
+                <h2>Booking History</h2>
+            </div>
+
+
+            {% if bookings %}
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Service</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Location</th>
+                            <th>Package</th>
+                            <th>Status</th>
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        {% for booking in bookings %}
+
+                        <tr>
+
+                            <td class="service">
+                                {{ booking.service }}
+                            </td>
+
+                            <td>
+                                {{ booking.booking_date }}
+                            </td>
+
+                            <td>
+                                {{ booking.booking_time }}
+                            </td>
+
+                            <td>
+                                {{ booking.location }}
+                            </td>
+
+                            <td>
+                                {{ booking.package }}
+                            </td>
+
+                            <td>
+
+                                {% if booking.status == "Pending" %}
+
+                                    <span class="status pending">
+                                        Pending
+                                    </span>
+
+                                {% elif booking.status == "Confirmed" %}
+
+                                    <span class="status confirmed">
+                                        Confirmed
+                                    </span>
+
+                                {% elif booking.status == "Completed" %}
+
+                                    <span class="status completed">
+                                        Completed
+                                    </span>
+
+                                {% elif booking.status == "Cancelled" %}
+
+                                    <span class="status cancelled">
+                                        Cancelled
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="status">
+                                        {{ booking.status }}
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% else %}
+
+            <div class="empty">
+
+                <h3>No bookings yet</h3>
+
+                <p>
+                    You have not booked a photography session yet.
+                </p>
+
+                <a href="{% url 'create_booking' %}" class="button">
+                    Book a Session
+                </a>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</main>
+```
+
+</div>
+
+</body>
+</html>

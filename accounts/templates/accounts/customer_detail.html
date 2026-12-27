@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ customer.username }} | Customer Details</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f5f6f8;
+            color: #222;
+        }
+
+        /* =========================
+           SIDEBAR
+        ========================= */
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 250px;
+            height: 100vh;
+            background: #111820;
+            color: white;
+            padding: 25px 18px;
+        }
+
+        .brand {
+            padding: 5px 12px 30px;
+            border-bottom: 1px solid #29313a;
+        }
+
+        .brand h2 {
+            color: #d6a84f;
+            font-size: 20px;
+            letter-spacing: 1px;
+        }
+
+        .brand p {
+            color: #9da5ad;
+            font-size: 11px;
+            margin-top: 5px;
+            letter-spacing: 1px;
+        }
+
+        .menu {
+            margin-top: 25px;
+        }
+
+        .menu-title {
+            color: #737d87;
+            font-size: 11px;
+            text-transform: uppercase;
+            margin: 18px 12px 10px;
+        }
+
+        .menu a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #cbd0d5;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        .menu a:hover {
+            background: #1d2731;
+            color: white;
+        }
+
+        .menu a.active {
+            background: #d6a84f;
+            color: #111820;
+            font-weight: bold;
+        }
+
+        .menu-icon {
+            width: 20px;
+            text-align: center;
+        }
+
+        .sidebar-bottom {
+            position: absolute;
+            bottom: 25px;
+            left: 18px;
+            right: 18px;
+        }
+
+        .sidebar-bottom a {
+            display: block;
+            color: #aeb5bb;
+            text-decoration: none;
+            font-size: 13px;
+            padding: 8px 12px;
+        }
+
+        /* =========================
+           MAIN
+        ========================= */
+
+        .main {
+            margin-left: 250px;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            background: white;
+            height: 75px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 35px;
+            border-bottom: 1px solid #e3e5e8;
+        }
+
+        .topbar h1 {
+            font-size: 24px;
+            color: #222;
+        }
+
+        .admin-user {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .content {
+            padding: 30px 35px 50px;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: #8b6b24;
+            text-decoration: none;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        /* =========================
+           CUSTOMER HEADER
+        ========================= */
+
+        .customer-header {
+            background: white;
+            border-radius: 14px;
+            padding: 28px;
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            border: 1px solid #e5e7ea;
+            margin-bottom: 25px;
+        }
+
+        .avatar {
+            width: 75px;
+            height: 75px;
+            border-radius: 50%;
+            background: #d6a84f;
+            color: #111820;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .customer-info h2 {
+            font-size: 24px;
+            margin-bottom: 7px;
+        }
+
+        .customer-info p {
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .status {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 5px 12px;
+            border-radius: 20px;
+            background: #e7f6ec;
+            color: #258342;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* =========================
+           STATS
+        ========================= */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid #e5e7ea;
+            border-radius: 12px;
+            padding: 22px;
+        }
+
+        .stat-card p {
+            color: #777;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .stat-card h3 {
+            font-size: 28px;
+            color: #222;
+        }
+
+        /* =========================
+           SECTION
+        ========================= */
+
+        .section {
+            background: white;
+            border: 1px solid #e5e7ea;
+            border-radius: 14px;
+            margin-bottom: 25px;
+            overflow: hidden;
+        }
+
+        .section-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid #e5e7ea;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .section-header h2 {
+            font-size: 18px;
+        }
+
+        .section-header span {
+            font-size: 13px;
+            color: #777;
+        }
+
+        /* =========================
+           BOOKINGS TABLE
+        ========================= */
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            padding: 14px 20px;
+            background: #fafafa;
+            color: #666;
+            font-size: 12px;
+            text-transform: uppercase;
+        }
+
+        td {
+            padding: 15px 20px;
+            border-top: 1px solid #eee;
+            font-size: 14px;
+        }
+
+        .booking-status {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .pending {
+            background: #fff4d8;
+            color: #9b721b;
+        }
+
+        .confirmed {
+            background: #e4f4ff;
+            color: #176b9d;
+        }
+
+        .completed {
+            background: #e4f6e9;
+            color: #26783b;
+        }
+
+        .cancelled {
+            background: #ffe5e5;
+            color: #b63838;
+        }
+
+        /* =========================
+           ALBUMS
+        ========================= */
+
+        .album-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            padding: 24px;
+        }
+
+        .album-card {
+            border: 1px solid #e2e4e7;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #fff;
+        }
+
+        .album-preview {
+            height: 140px;
+            background: #f0f1f3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 42px;
+            color: #aaa;
+        }
+
+        .album-body {
+            padding: 16px;
+        }
+
+        .album-body h3 {
+            font-size: 16px;
+            margin-bottom: 7px;
+        }
+
+        .album-body p {
+            color: #777;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .album-date {
+            margin-top: 10px;
+            font-size: 11px;
+            color: #999;
+        }
+
+        .empty {
+            padding: 35px;
+            text-align: center;
+            color: #888;
+            font-size: 14px;
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 1000px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .album-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 700px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+
+            .sidebar-bottom {
+                position: relative;
+                left: 0;
+                bottom: 0;
+                margin-top: 20px;
+            }
+
+            .main {
+                margin-left: 0;
+            }
+
+            .topbar {
+                padding: 0 20px;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .customer-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .album-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- =========================
+     SIDEBAR
+========================= -->
+
+<div class="sidebar">
+
+    <div class="brand">
+        <h2>SMART STUDIO</h2>
+        <p>PHOTOGRAPHY MANAGEMENT</p>
+    </div>
+
+    <div class="menu">
+
+        <div class="menu-title">Main</div>
+
+        <a href="{% url 'admin_dashboard' %}">
+            <span class="menu-icon">⌂</span>
+            Dashboard
+        </a>
+
+        <a href="{% url 'booking_management' %}">
+            <span class="menu-icon">▣</span>
+            Bookings
+        </a>
+
+        <a href="{% url 'customer_management' %}" class="active">
+            <span class="menu-icon">♙</span>
+            Customers
+        </a>
+
+        <a href="{% url 'album_management' %}">
+            <span class="menu-icon">▤</span>
+            Albums
+        </a>
+
+        <a href="{% url 'photo_management' %}">
+            <span class="menu-icon">▧</span>
+            Photos
+        </a>
+
+        <div class="menu-title">System</div>
+
+        <a href="/admin/">
+            <span class="menu-icon">⚙</span>
+            Django Admin
+        </a>
+
+        <a href="/">
+            <span class="menu-icon">↗</span>
+            View Website
+        </a>
+
+    </div>
+
+    <div class="sidebar-bottom">
+        <a href="{% url 'logout' %}">
+            Logout
+        </a>
+    </div>
+
+</div>
+
+
+<!-- =========================
+     MAIN CONTENT
+========================= -->
+
+<div class="main">
+
+    <div class="topbar">
+
+        <h1>Customer Details</h1>
+
+        <div class="admin-user">
+            Admin: {{ request.user.username }}
+        </div>
+
+    </div>
+
+
+    <div class="content">
+
+        <a href="{% url 'customer_management' %}" class="back-link">
+            ← Back to Customers
+        </a>
+
+
+        <!-- CUSTOMER HEADER -->
+
+        <div class="customer-header">
+
+            <div class="avatar">
+                {{ customer.username|first|upper }}
+            </div>
+
+            <div class="customer-info">
+
+                <h2>{{ customer.username }}</h2>
+
+                <p>
+                    Email:
+                    {{ customer.email|default:"No email available" }}
+                </p>
+
+                <p>
+                    Joined:
+                    {{ customer.date_joined|date:"d M Y" }}
+                </p>
+
+                {% if customer.is_active %}
+                    <span class="status">Active Account</span>
+                {% else %}
+                    <span class="status"
+                          style="background:#ffe5e5;color:#b63838;">
+                        Inactive Account
+                    </span>
+                {% endif %}
+
+            </div>
+
+        </div>
+
+
+        <!-- STATISTICS -->
+
+        <div class="stats">
+
+            <div class="stat-card">
+                <p>Total Bookings</p>
+                <h3>{{ total_bookings }}</h3>
+            </div>
+
+            <div class="stat-card">
+                <p>Total Albums</p>
+                <h3>{{ total_albums }}</h3>
+            </div>
+
+            <div class="stat-card">
+                <p>Total Photos</p>
+                <h3>{{ total_photos }}</h3>
+            </div>
+
+        </div>
+
+
+        <!-- BOOKINGS -->
+
+        <div class="section">
+
+            <div class="section-header">
+
+                <h2>Booking History</h2>
+
+                <span>
+                    {{ total_bookings }} booking{{ total_bookings|pluralize }}
+                </span>
+
+            </div>
+
+
+            {% if bookings %}
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Service</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Location</th>
+                            <th>Package</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for booking in bookings %}
+
+                        <tr>
+
+                            <td>
+                                {{ booking.service }}
+                            </td>
+
+                            <td>
+                                {{ booking.booking_date|date:"d M Y" }}
+                            </td>
+
+                            <td>
+                                {{ booking.booking_time|time:"h:i A" }}
+                            </td>
+
+                            <td>
+                                {{ booking.location }}
+                            </td>
+
+                            <td>
+                                {{ booking.package }}
+                            </td>
+
+                            <td>
+
+                                {% if booking.status == "Pending" %}
+
+                                    <span class="booking-status pending">
+                                        Pending
+                                    </span>
+
+                                {% elif booking.status == "Confirmed" %}
+
+                                    <span class="booking-status confirmed">
+                                        Confirmed
+                                    </span>
+
+                                {% elif booking.status == "Completed" %}
+
+                                    <span class="booking-status completed">
+                                        Completed
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="booking-status cancelled">
+                                        {{ booking.status }}
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% else %}
+
+                <div class="empty">
+                    This customer has no bookings yet.
+                </div>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- ALBUMS -->
+
+        <div class="section">
+
+            <div class="section-header">
+
+                <h2>Customer Albums</h2>
+
+                <span>
+                    {{ total_albums }} album{{ total_albums|pluralize }}
+                </span>
+
+            </div>
+
+
+            {% if albums %}
+
+            <div class="album-grid">
+
+                {% for album in albums %}
+
+                <div class="album-card">
+
+                    <div class="album-preview">
+                        ▤
+                    </div>
+
+                    <div class="album-body">
+
+                        <h3>
+                            {{ album.title }}
+                        </h3>
+
+                        <p>
+                            {% if album.description %}
+                                {{ album.description }}
+                            {% else %}
+                                No album description available.
+                            {% endif %}
+                        </p>
+
+                        <div class="album-date">
+                            Created:
+                            {{ album.created_at|date:"d M Y" }}
+                        </div>
+
+                        <div class="album-date">
+                            Photos:
+                            {{ album.photos.count }}
+                        </div>
+
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            {% else %}
+
+                <div class="empty">
+                    This customer has no albums yet.
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile | Smart Studio</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f4f1eb;
+            color: #222;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            min-height: 70px;
+            background: #111;
+            color: white;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 15px 7%;
+        }
+
+        .logo {
+            font-size: 21px;
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+        }
+
+        .nav-links a {
+            color: #ddd;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .nav-links a:hover {
+            color: #d6b36a;
+        }
+
+        .logout-btn {
+            background: #d6b36a;
+            color: #111;
+            border: none;
+            padding: 10px 17px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* HEADER */
+
+        .page-header {
+            background: #191919;
+            color: white;
+            padding: 55px 7%;
+        }
+
+        .small-title {
+            color: #d6b36a;
+            font-size: 12px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .page-header h1 {
+            font-size: 42px;
+            margin-bottom: 10px;
+        }
+
+        .page-header h1 span {
+            color: #d6b36a;
+        }
+
+        .page-header p {
+            color: #aaa;
+            line-height: 1.7;
+            max-width: 600px;
+        }
+
+        /* MAIN */
+
+        .container {
+            width: 86%;
+            max-width: 1100px;
+            margin: 45px auto;
+        }
+
+        .profile-layout {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 25px;
+        }
+
+        /* LEFT PROFILE */
+
+        .profile-sidebar {
+            background: #111;
+            color: white;
+            border-radius: 12px;
+            padding: 35px 25px;
+            text-align: center;
+            height: fit-content;
+        }
+
+        .avatar {
+            width: 95px;
+            height: 95px;
+            margin: 0 auto 20px;
+
+            border-radius: 50%;
+
+            background: #d6b36a;
+            color: #111;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 40px;
+            font-weight: bold;
+        }
+
+        .profile-sidebar h2 {
+            font-size: 23px;
+            margin-bottom: 7px;
+        }
+
+        .profile-sidebar p {
+            color: #aaa;
+            font-size: 13px;
+        }
+
+        .member-box {
+            margin-top: 30px;
+            padding-top: 25px;
+            border-top: 1px solid #333;
+        }
+
+        .member-box span {
+            display: block;
+            color: #d6b36a;
+            font-size: 11px;
+            letter-spacing: 2px;
+            margin-bottom: 7px;
+            text-transform: uppercase;
+        }
+
+        .member-box strong {
+            font-size: 14px;
+        }
+
+        /* FORM PANEL */
+
+        .profile-panel {
+            background: white;
+            border-radius: 12px;
+            padding: 35px;
+
+            box-shadow: 0 6px 25px rgba(0,0,0,0.07);
+        }
+
+        .panel-heading {
+            border-bottom: 1px solid #eee;
+            padding-bottom: 20px;
+            margin-bottom: 28px;
+        }
+
+        .panel-heading h2 {
+            font-size: 25px;
+            margin-bottom: 7px;
+        }
+
+        .panel-heading p {
+            color: #777;
+            font-size: 14px;
+        }
+
+        /* FORM */
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+
+            font-size: 13px;
+            font-weight: bold;
+            color: #444;
+        }
+
+        .form-group input {
+            width: 100%;
+
+            padding: 13px 14px;
+
+            border: 1px solid #ddd;
+            border-radius: 6px;
+
+            font-size: 14px;
+
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .form-group input:focus {
+            border-color: #d6b36a;
+
+            box-shadow:
+                0 0 0 3px
+                rgba(214,179,106,0.12);
+        }
+
+        .readonly {
+            background: #f3f3f3;
+            color: #777;
+            cursor: not-allowed;
+        }
+
+        /* BUTTON */
+
+        .save-button {
+            background: #111;
+            color: white;
+
+            border: none;
+
+            padding: 13px 25px;
+
+            border-radius: 6px;
+
+            cursor: pointer;
+
+            font-size: 14px;
+            font-weight: bold;
+
+            transition: 0.2s;
+        }
+
+        .save-button:hover {
+            background: #d6b36a;
+            color: #111;
+        }
+
+        /* INFORMATION BOX */
+
+        .info-box {
+            margin-top: 30px;
+
+            background: #f8f5ef;
+
+            border-radius: 8px;
+
+            padding: 20px;
+
+            border-left: 4px solid #d6b36a;
+        }
+
+        .info-box h3 {
+            font-size: 16px;
+            margin-bottom: 7px;
+        }
+
+        .info-box p {
+            color: #777;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* BOTTOM */
+
+        .bottom-actions {
+            margin-top: 30px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .back-button {
+            color: #555;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back-button:hover {
+            color: #b18c43;
+        }
+
+        .book-button {
+            background: #111;
+            color: white;
+
+            text-decoration: none;
+
+            padding: 13px 20px;
+
+            border-radius: 6px;
+
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .book-button:hover {
+            background: #d6b36a;
+            color: #111;
+        }
+
+        /* FOOTER */
+
+        footer {
+            margin-top: 70px;
+
+            background: #111;
+            color: #999;
+
+            text-align: center;
+
+            padding: 25px;
+
+            font-size: 13px;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 800px) {
+
+            .profile-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-sidebar {
+                display: flex;
+                align-items: center;
+                gap: 20px;
+                text-align: left;
+            }
+
+            .avatar {
+                margin: 0;
+                flex-shrink: 0;
+            }
+
+            .member-box {
+                display: none;
+            }
+
+        }
+
+        @media (max-width: 650px) {
+
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 13px;
+            }
+
+            .page-header {
+                padding: 45px 25px;
+            }
+
+            .page-header h1 {
+                font-size: 34px;
+            }
+
+            .container {
+                width: 90%;
+            }
+
+            .profile-sidebar {
+                display: block;
+                text-align: center;
+            }
+
+            .avatar {
+                margin: 0 auto 20px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .profile-panel {
+                padding: 25px;
+            }
+
+            .bottom-actions {
+                flex-direction: column;
+                gap: 18px;
+                align-items: stretch;
+            }
+
+            .book-button {
+                text-align: center;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+    <div class="logo">
+        SMART STUDIO
+    </div>
+
+    <div class="nav-links">
+
+        <a href="/">
+            Home
+        </a>
+
+        <a href="/accounts/dashboard/">
+            Dashboard
+        </a>
+
+        <a href="/studio-booking/book/">
+            Book Session
+        </a>
+
+        <a href="/accounts/my-bookings/">
+            My Bookings
+        </a>
+
+        <a href="/accounts/my-albums/">
+            My Albums
+        </a>
+
+        <form
+            method="POST"
+            action="/accounts/logout/"
+            style="display:inline;"
+        >
+
+            {% csrf_token %}
+
+            <button
+                type="submit"
+                class="logout-btn"
+            >
+                Logout
+            </button>
+
+        </form>
+
+    </div>
+
+</nav>
+
+
+<!-- HEADER -->
+
+<section class="page-header">
+
+    <div class="small-title">
+        Customer Account
+    </div>
+
+    <h1>
+        My <span>Profile</span>
+    </h1>
+
+    <p>
+        Manage your personal information and Smart Studio
+        account details.
+    </p>
+
+</section>
+
+
+<!-- MAIN -->
+
+<main class="container">
+
+    <div class="profile-layout">
+
+
+        <!-- LEFT PROFILE -->
+
+        <aside class="profile-sidebar">
+
+            <div>
+
+                <div class="avatar">
+                    {{ request.user.username|first|upper }}
+                </div>
+
+                <h2>
+                    {{ request.user.username }}
+                </h2>
+
+                <p>
+                    Smart Studio Customer
+                </p>
+
+            </div>
+
+
+            <div class="member-box">
+
+                <span>
+                    Account
+                </span>
+
+                <strong>
+                    Active Member
+                </strong>
+
+            </div>
+
+        </aside>
+
+
+        <!-- RIGHT PANEL -->
+
+        <section class="profile-panel">
+
+            <div class="panel-heading">
+
+                <h2>
+                    Personal Information
+                </h2>
+
+                <p>
+                    Update your information whenever you need.
+                </p>
+
+            </div>
+
+
+            <form
+                method="POST"
+            >
+
+                {% csrf_token %}
+
+
+                <!-- NAME -->
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="first_name">
+                            First Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="first_name"
+                            name="first_name"
+                            value="{{ request.user.first_name }}"
+                            placeholder="Enter your first name"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="last_name">
+                            Last Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="last_name"
+                            name="last_name"
+                            value="{{ request.user.last_name }}"
+                            placeholder="Enter your last name"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- USERNAME -->
+
+                <div class="form-group">
+
+                    <label for="username">
+                        Username
+                    </label>
+
+                    <input
+                        type="text"
+                        id="username"
+                        value="{{ request.user.username }}"
+                        class="readonly"
+                        readonly
+                    >
+
+                </div>
+
+
+                <!-- EMAIL -->
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        value="{{ request.user.email }}"
+                        placeholder="Enter your email address"
+                    >
+
+                </div>
+
+
+                <!-- SAVE -->
+
+                <button
+                    type="submit"
+                    class="save-button"
+                >
+                    Save Changes
+                </button>
+
+
+            </form>
+
+
+            <!-- INFO -->
+
+            <div class="info-box">
+
+                <h3>
+                    🔒 Account Information
+                </h3>
+
+                <p>
+                    Your username cannot be changed from this page.
+                    If you need help with your account, please
+                    contact the Smart Studio administrator.
+                </p>
+
+            </div>
+
+        </section>
+
+    </div>
+
+
+    <!-- BOTTOM -->
+
+    <div class="bottom-actions">
+
+        <a
+            href="/accounts/dashboard/"
+            class="back-button"
+        >
+            ← Back to Dashboard
+        </a>
+
+        <a
+            href="/studio-booking/book/"
+            class="book-button"
+        >
+            + Book New Session
+        </a>
+
+    </div>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    © 2026 Smart Studio.
+    Photography • Memories • Moments
+
+</footer>
+
+
+</body>
+</html>
